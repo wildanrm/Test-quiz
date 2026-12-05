@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Ujian Sertifikasi Operator Gas Batubara (Format Departemen MG)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --accent: #38bdf8;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warn: #eab308;
+      --warn-bg: rgba(234, 179, 8, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+    .container {
+      max-width: 980px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      flex: 1;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      margin-bottom: 18px;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .mode-switch {
+      display: flex;
+      gap: 10px;
+      background: var(--bg);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+    }
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: 22px 0 10px;
+    }
+    .grid-menus {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+    .menu-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .menu-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .menu-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      width: fit-content;
+    }
+    .menu-item.highlight {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(145deg, #273549 0%, #1e293b 100%);
+    }
+    .menu-item.highlight .menu-tag {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--primary);
+    }
+    .menu-item h3 { font-size: 1rem; color: #fff; }
+    .menu-item p { font-size: 0.82rem; color: var(--muted); }
+    .blueprint-box {
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #334155; }
+    .btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success {
+      background: var(--success);
+      color: #052e16;
+      border-color: var(--success);
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .hidden { display: none !important; }
+
+    /* Exam Header Sheet (Like Paket A/B) */
+    .exam-sheet-header {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .sheet-field label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-bottom: 3px;
+    }
+    .sheet-field input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      color: #fff;
+      font-size: 0.8rem;
+    }
+
+    /* Section Tabs in MG Exam */
+    .sec-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .sec-tab {
+      flex: 1;
+      min-width: 140px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .sec-tab.active {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--primary);
+    }
+
+    /* Quiz View */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #fbbf24);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .q-type-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+    .q-point-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--primary);
+    }
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(.locked) {
+      border-color: var(--accent);
+      background: #2e3f57;
+    }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .opt-key {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .opt-btn.selected .opt-key { background: var(--primary); color: #0f172a; border-color: var(--primary); }
+    .opt-btn.correct .opt-key { background: var(--success); color: #052e16; border-color: var(--success); }
+    .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 125px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      font-size: 0.92rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .num-pill {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .num-pill.current { border-color: var(--primary); color: var(--primary); }
+    .num-pill.answered { background: rgba(56, 189, 248, 0.2); color: #fff; border-color: var(--accent); }
+    .num-pill.flagged { border-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
+    .num-pill.res-ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .num-pill.res-bad { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    /* Score Breakdown Cards */
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+      text-align: left;
+    }
+    .sb-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .sb-title { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+    .sb-val { font-size: 1.2rem; font-weight: 800; color: #fff; margin-top: 2px; }
+
+    /* Self-grade pills for Essay in Result */
+    .grade-pills {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .grade-pill {
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .grade-pill.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+
+    /* Flashcard */
+    .flashcard {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .fc-ans {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      white-space: pre-line;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+    }
+
+    /* Search */
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .review-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="badge-icon">MG</div>
+        <div>
+          <h1>Ujian Pengetahuan Gas Departemen MG</h1>
+          <p>Simulasi Sertifikasi Operator Gas Batubara (Format Resmi 100 Poin)</p>
+        </div>
+      </div>
+      <button id="btnHome" class="btn btn-sm hidden" onclick="goHome()">Menu Utama</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HOME VIEW -->
+    <div id="viewHome">
+      <div class="card">
+        <h2 style="font-size:1.15rem; margin-bottom:6px;">Bank Soal & Simulasi Ujian Departemen MG</h2>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">
+          Struktur simulasi disusun persis mengikuti lembar ujian resmi <strong>Departemen MG (Total 100 Poin)</strong>: <strong>Bagian A</strong> (15 Pilihan Ganda × 2 poin = 30), <strong>Bagian B</strong> (25 Benar/Salah × 2 poin = 50), dan <strong>Bagian C</strong> (5 Soal Isian × 4 poin = 20).
+        </p>
+
+        <div class="stats-bar" id="statsBar"></div>
+
+        <div style="margin-top:10px;">
+          <label style="font-size:0.82rem; font-weight:700; color:var(--muted);">Mode Koreksi Jawaban:</label>
+          <div class="mode-switch">
+            <button id="modeExam" class="mode-btn active" onclick="setMode('exam')">Simulasi Ujian Asli (Koreksi & Skor di Akhir)</button>
+            <button id="modeInstant" class="mode-btn" onclick="setMode('instant')">Mode Belajar (Langsung Cek Tiap Soal)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">1. Simulasi Ujian Resmi (Struktur Paket A / B • Total 100 Poin)</div>
+      <div class="grid-menus">
+        <div class="menu-item highlight" onclick="startMGExam('mg_random')">
+          <div>
+            <span class="menu-tag">SIMULASI UTAMA • 100 POIN</span>
+            <h3 style="margin-top:8px;">Tryout Acak Departemen MG (45 Soal)</h3>
+            <p style="margin-top:4px; margin-bottom:10px;">Soal diacak otomatis dari seluruh bank soal (188 soal) mengikuti struktur & bobot nilai ujian MG:</p>
+            <div class="blueprint-box">
+              <span>• <strong>Bagian A:</strong> 15 Pilihan Ganda × 2 poin = <strong>30 poin</strong></span>
+              <span>• <strong>Bagian B:</strong> 25 Benar / Salah × 2 poin = <strong>50 poin</strong></span>
+              <span>• <strong>Bagian C:</strong> 5 Soal Isian × 4 poin = <strong>20 poin</strong></span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm">Mulai Simulasi MG (60 Menit)</button>
+        </div>
+
+        <div class="menu-item highlight" onclick="startMGExam('mg_paket_a')">
+          <div>
+            <span class="menu-tag">LEMBAR UJIAN • PAKET A</span>
+            <h3 style="margin-top:8px;">Simulasi Soal Paket A (45 Soal)</h3>
+            <p style="margin-top:4px; margin-bottom:10px;">Memprioritaskan butir soal yang muncul pada lembar <strong>SOAL UJIAN PENGETAHUAN GAS DEPARTEMEN MG (A)</strong>:</p>
+            <div class="blueprint-box">
+              <span>• <strong>Bagian A:</strong> 15 Pilihan Ganda (30 poin)</span>
+              <span>• <strong>Bagian B:</strong> 25 Benar / Salah (50 poin)</span>
+              <span>• <strong>Bagian C:</strong> 5 Soal Isian Paket A (20 poin)</span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm">Kerjakan Paket A</button>
+        </div>
+
+        <div class="menu-item highlight" onclick="startMGExam('mg_paket_b')">
+          <div>
+            <span class="menu-tag">LEMBAR UJIAN • PAKET B</span>
+            <h3 style="margin-top:8px;">Simulasi Soal Paket B (45 Soal)</h3>
+            <p style="margin-top:4px; margin-bottom:10px;">Memprioritaskan butir soal yang muncul pada lembar <strong>SOAL UJIAN PENGETAHUAN GAS DEPARTEMEN MG (B)</strong>:</p>
+            <div class="blueprint-box">
+              <span>• <strong>Bagian A:</strong> 15 Pilihan Ganda (30 poin)</span>
+              <span>• <strong>Bagian B:</strong> 25 Benar / Salah (50 poin)</span>
+              <span>• <strong>Bagian C:</strong> 5 Soal Isian Paket B (20 poin)</span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm">Kerjakan Paket B</button>
+        </div>
+      </div>
+
+      <div class="section-label">2. Latihan Per Kategori & Bank Soal Lengkap (188 Soal Unik)</div>
+      <div class="grid-menus">
+        <div class="menu-item" onclick="startCategoryQuiz('single')">
+          <div>
+            <span class="menu-tag">BANK SOAL • PILIHAN TUNGGAL</span>
+            <h3 style="margin-top:8px;">Semua Pilihan Tunggal (<span id="lblSingle"></span> Soal)</h3>
+            <p style="margin-top:4px;">Seluruh soal pilihan ganda 1 jawaban benar dari Level 1 & Departemen MG.</p>
+          </div>
+          <button class="btn btn-sm">Latihan Pilihan Tunggal</button>
+        </div>
+
+        <div class="menu-item" onclick="startCategoryQuiz('tf')">
+          <div>
+            <span class="menu-tag">BANK SOAL • BENAR / SALAH</span>
+            <h3 style="margin-top:8px;">Semua Benar / Salah (<span id="lblTF"></span> Soal)</h3>
+            <p style="margin-top:4px;">Seluruh soal Benar/Salah SOP gas, drainer, water seal, hot work, dan K3.</p>
+          </div>
+          <button class="btn btn-sm">Latihan Benar / Salah</button>
+        </div>
+
+        <div class="menu-item" onclick="startCategoryQuiz('multi')">
+          <div>
+            <span class="menu-tag">BANK SOAL • MULTI-JAWABAN</span>
+            <h3 style="margin-top:8px;">Semua Multi-Jawaban (<span id="lblMulti"></span> Soal)</h3>
+            <p style="margin-top:4px;">Latihan soal pilihan ganda kompleks dari Bank Soal Checker Gas Level 1.</p>
+          </div>
+          <button class="btn btn-sm">Latihan Multi-Jawaban</button>
+        </div>
+
+        <div class="menu-item" onclick="openFlashcards()">
+          <div>
+            <span class="menu-tag">KUNCI JAWABAN ISIAN</span>
+            <h3 style="margin-top:8px;">Kartu Hafalan Esai (<span id="lblFC"></span> Soal)</h3>
+            <p style="margin-top:4px;">Kunci jawaban lengkap 10 soal isian Bagian C dari Paket A & Paket B.</p>
+          </div>
+          <button class="btn btn-sm">Buka Kartu Esai</button>
+        </div>
+
+        <div class="menu-item" onclick="openBrowser()">
+          <div>
+            <span class="menu-tag">REFERENSI CEPAT</span>
+            <h3 style="margin-top:8px;">Cari & Baca Semua Soal</h3>
+            <p style="margin-top:4px;">Telusuri seluruh 188 soal & kunci jawaban menggunakan kata kunci.</p>
+          </div>
+          <button class="btn btn-sm">Buka Daftar Bank Soal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div id="viewQuiz" class="hidden">
+      <div class="card">
+        <!-- Header Lembar Ujian Ala Departemen MG -->
+        <div id="mgSheetHeader" class="exam-sheet-header hidden">
+          <div class="sheet-field">
+            <label>NAMA PESERTA</label>
+            <input type="text" id="inpNama" placeholder="Isi nama (opsional)" value="Mr. Will" />
+          </div>
+          <div class="sheet-field">
+            <label>ID CARD / NIK</label>
+            <input type="text" id="inpNik" placeholder="Nomor ID Card" />
+          </div>
+          <div class="sheet-field">
+            <label>DEPARTEMEN / TIM</label>
+            <input type="text" id="inpDept" value="Produksi / Departemen MG (Tim B)" />
+          </div>
+          <div class="sheet-field">
+            <label>JABATAN</label>
+            <input type="text" id="inpJabatan" value="Supervisor / Operator Gas" />
+          </div>
+        </div>
+
+        <div class="quiz-top">
+          <div>
+            <strong id="quizTitle" style="font-size:1rem;">Simulasi Ujian Departemen MG</strong>
+            <div id="quizSub" style="font-size:0.8rem; color:var(--muted);">Bagian A • Soal 1 dari 45</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span id="timerBadge" class="q-type-badge hidden" style="background:rgba(245,158,11,0.2); color:var(--primary);">60:00</span>
+            <button id="btnFlag" class="btn btn-sm" onclick="toggleFlag()">Tandai Ragu</button>
+          </div>
+        </div>
+
+        <!-- Tab Bagian A / B / C khusus Simulasi MG -->
+        <div id="secTabs" class="sec-tabs hidden">
+          <button id="tabSecA" class="sec-tab active" onclick="jumpToSection('A')">A. Pilihan Ganda (1–15)</button>
+          <button id="tabSecB" class="sec-tab" onclick="jumpToSection('B')">B. Benar / Salah (16–40)</button>
+          <button id="tabSecC" class="sec-tab" onclick="jumpToSection('C')">C. Soal Isian (41–45)</button>
+        </div>
+
+        <div class="progress-wrap"><div id="progressFill" class="progress-fill"></div></div>
+
+        <div class="q-meta">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span id="qTypeBadge" class="q-type-badge">BAGIAN A • PILIHAN GANDA</span>
+            <span id="qPointBadge" class="q-point-badge">Bobot: 2 Poin</span>
+          </div>
+          <span id="qHint" style="font-size:0.78rem; color:var(--muted);">Pilih satu jawaban yang paling tepat</span>
+        </div>
+
+        <div id="qText" class="q-text"></div>
+        <div id="optionsContainer" class="options-list"></div>
+
+        <!-- Essay Input Area -->
+        <div id="essayContainer" class="hidden">
+          <textarea id="essayInput" class="essay-textarea" placeholder="Ketik jawaban singkat & poin-poin penting Anda di sini..." oninput="handleEssayInput(this.value)"></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:0.78rem; color:var(--muted);">Jawaban otomatis tersimpan. Kunci jawaban lengkap tampil di halaman nilai akhir (atau klik tombol di samping saat Mode Belajar).</span>
+            <button id="btnRevealEssay" class="btn btn-sm hidden" onclick="revealEssayInstant()">Lihat Kunci Jawaban</button>
+          </div>
+        </div>
+
+        <div id="multiSubmitWrap" class="hidden" style="margin-top:14px;">
+          <button id="btnCheckMulti" class="btn btn-primary btn-sm" onclick="confirmMultiAnswer()">Kunci & Cek Jawaban</button>
+        </div>
+
+        <div id="expBox" class="exp-box hidden"></div>
+
+        <div class="quiz-nav">
+          <button class="btn btn-sm" onclick="prevQ()">← Sebelumnya</button>
+          <div style="display:flex; gap:8px;">
+            <button id="btnFinish" class="btn btn-success btn-sm" onclick="finishQuiz()">Kumpulkan & Hitung Nilai</button>
+            <button id="btnNext" class="btn btn-primary btn-sm" onclick="nextQ()">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <span style="font-size:0.82rem; font-weight:700; color:var(--muted);">Navigasi Nomor Soal</span>
+          <span style="font-size:0.75rem; color:var(--muted);">Biru = Terjawab • Kuning = Ragu</span>
+        </div>
+        <div id="numGrid" class="num-grid"></div>
+      </div>
+    </div>
+
+    <!-- RESULT VIEW -->
+    <div id="viewResult" class="hidden">
+      <div class="card" style="text-align:center;">
+        <span id="resStatusBadge" class="menu-tag" style="margin:0 auto 10px;">HASIL EVALUASI</span>
+        <div id="resCandidateInfo" style="font-size:0.82rem; color:var(--muted); margin-bottom:4px;"></div>
+        <h2 id="resScore" style="font-size:2.6rem; font-weight:800; color:var(--primary);">0 / 100</h2>
+        <p id="resDetail" style="font-size:0.9rem; color:var(--muted); margin:6px 0 14px;"></p>
+
+        <div id="scoreBreakdown" class="score-breakdown hidden"></div>
+
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+          <button id="btnRetryWrong" class="btn btn-danger btn-sm hidden" onclick="retryWrong()">Ulangi Soal Objektif yang Salah</button>
+          <button class="btn btn-primary btn-sm" onclick="goHome()">Kembali ke Menu Utama</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <h3 style="font-size:1rem;">Lembar Koreksi & Pembahasan</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="renderReview('all')">Semua</button>
+            <button class="btn btn-sm" onclick="renderReview('wrong')">Salah Saja</button>
+            <button class="btn btn-sm" onclick="renderReview('essay')">Bagian C (Isian)</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+
+    <!-- FLASHCARD VIEW -->
+    <div id="viewFlashcards" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div>
+            <h3 style="font-size:1.05rem;">Kartu Hafalan Esai Departemen MG (Bagian C)</h3>
+            <p id="fcCounter" style="font-size:0.8rem; color:var(--muted);">Kartu 1 dari 10</p>
+          </div>
+          <button class="btn btn-sm" onclick="goHome()">Tutup</button>
+        </div>
+        <div class="flashcard">
+          <div>
+            <span class="q-type-badge" style="margin-bottom:10px; display:inline-block;">SOAL ISIAN • 4 POIN</span>
+            <div id="fcQuestion" style="font-size:1.02rem; font-weight:700; color:#fff; margin-top:6px;"></div>
+          </div>
+          <div id="fcAnswer" class="fc-ans hidden"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="toggleFC()">Tampilkan / Sembunyikan Kunci Jawaban</button>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-sm" onclick="moveFC(-1)">← Sebelumnya</button>
+              <button class="btn btn-sm" onclick="moveFC(1)">Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BROWSER VIEW -->
+    <div id="viewBrowser" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 style="font-size:1.05rem;">Pencarian Seluruh Bank Soal & Kunci Jawaban</h3>
+          <button class="btn btn-sm" onclick="goHome()">Tutup</button>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Ketik kata kunci (contoh: 24 ppm, drainer, SCBA, hot work, piston, 12 V)..." oninput="filterBrowser()" />
+        <div id="browserCount" style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;"></div>
+        <div id="browserList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SINGLE_DATA = [{"q": "Tiga faktor utama terjadinya insiden ledakan gas adalah...", "options": ["Gas mudah terbakar, sumber api, energi panas / oksidator", "Gas N2, nyala api, udara", "CO2, nyala api, udara", "Nyala api, gas N2, udara"], "ans": 0, "exp": "Ledakan gas memerlukan campuran gas mudah terbakar dengan udara (oksigen) dalam batas ledak serta sumber api/energi panas di ruang tertutup."}, {"q": "Pekerja tidak boleh berada pada posisi melawan arah angin dalam jarak ... m dan posisi searah arah angin dalam jarak ... m pada area pelepasan gas (lokasi wajib dipasang safety line).", "options": ["5–10 m dan 20–30 m", "20–30 m dan 50–100 m", "30–50 m dan 50–100 m", "50–100 m dan 100–150 m"], "ans": 1, "exp": "Saat pelepasan gas (blowing/venting), dilarang ada personel dalam radius 20–30 m melawan arah angin dan 50–100 m searah arah angin."}, {"q": "Segera meninggalkan lokasi kerja saat tekanan silinder pada alat bantu pernapasan oksigen di bawah...", "options": ["10 MPa", "5 MPa", "3 MPa", "7 MPa"], "ans": 1, "exp": "Tekanan minimum aman saat bekerja menggunakan respirator oksigen adalah 5 MPa; di bawah nilai ini pekerja harus segera keluar dari area gas."}, {"q": "Berapa MPa maksimal tekanan silinder alat bantu pernapasan udara / respirator (SCBA)?", "options": ["10 MPa", "15 MPa", "20 MPa", "30 MPa"], "ans": 3, "exp": "Tekanan kerja maksimal silinder SCBA standar adalah 30 MPa (300 bar)."}, {"q": "Wajib memakai masker gas / respirator saat konsentrasi karbon monoksida (CO) di lokasi kerja lebih dari...", "options": ["50 ppm", "80 ppm", "24 ppm", "100 ppm"], "ans": 2, "exp": "Nilai Ambang Batas (NAB) CO adalah 24 ppm (30 mg/m3). Di atas 24 ppm wajib menggunakan alat pelindung pernapasan."}, {"q": "Dalam jarak ... m dari lokasi insiden ledakan tidak boleh terdapat sumber api dan suhu panas.", "options": ["20 m", "30 m", "15 m", "10 m"], "ans": 1, "exp": "Radius 30 meter dari titik insiden ledakan harus steril dari sumber api dan suhu tinggi."}, {"q": "Silinder pada alat bantu pernapasan udara harus dilakukan pengisian ulang jika tekanan silinder kurang dari ... MPa.", "options": ["3 MPa", "5 MPa", "8 MPa", "10 MPa"], "ans": 3, "exp": "Dalam perawatan siaga di pos proteksi gas, tekanan tabung di bawah 10 MPa harus segera diisi ulang."}, {"q": "Kandungan karbon monoksida (CO) dalam Gas Oven Kokas (COG) adalah...", "options": ["6–9%", "23–30%", "60–70%", "30–40%"], "ans": 0, "exp": "COG (Coke Oven Gas) kaya akan H2 dan CH4, sedangkan kandungan CO-nya sekitar 6–9%."}, {"q": "Kandungan karbon monoksida (CO) dalam Gas Tanur Tiup (BFG) adalah...", "options": ["6–9%", "23–30%", "60–70%", "30–40%"], "ans": 1, "exp": "BFG (Blast Furnace Gas) memiliki kandungan CO sekitar 23–30%."}, {"q": "Kandungan karbon monoksida (CO) dalam Gas Tungku Konverter / Elektrik (LDG/EAFG) adalah...", "options": ["6–9%", "23–30%", "60–70%", "30–40%"], "ans": 2, "exp": "Gas konverter (BOF/LDG) memiliki kadar CO sangat tinggi, mencapai 60–70%."}, {"q": "Standar menetapkan bahwa pada saat konsentrasi karbon monoksida mencapai 160 ppm di area gas, waktu kerja yang diperbolehkan adalah...", "options": ["15–20 menit", "30 menit", "60 menit", "90 menit"], "ans": 0, "exp": "Pada kadar CO 160 ppm (200 mg/m3), waktu kerja maksimal hanya 15–20 menit dan antar-shift harus jeda minimal 2 jam."}, {"q": "Saat konsentrasi karbon monoksida mencapai 80 ppm, waktu kerja yang diperbolehkan adalah...", "options": ["15–20 menit", "30 menit", "60 menit", "90 menit"], "ans": 1, "exp": "Pada kadar CO 80 ppm (100 mg/m3), waktu kerja maksimal adalah 30 menit."}, {"q": "Saat konsentrasi karbon monoksida mencapai 40 ppm, waktu kerja yang diperbolehkan adalah...", "options": ["15–20 menit", "30 menit", "60 menit", "90 menit"], "ans": 2, "exp": "Pada kadar CO 40 ppm (50 mg/m3), waktu kerja maksimal adalah 60 menit (1 jam)."}, {"q": "Saat konsentrasi karbon monoksida mencapai 24 ppm, waktu kerja terus-menerus yang diperbolehkan adalah...", "options": ["2 jam", "4 jam", "8 jam", "12 jam"], "ans": 2, "exp": "Kadar 24 ppm adalah batas aman kerja kontinu selama 8 jam."}, {"q": "Cara menggunakan alat bantu pernapasan udara / respirator (SCBA) yang benar ialah...", "options": ["Membuka sakelar/katup silinder terlebih dahulu kemudian memakai masker", "Memakai masker terlebih dahulu kemudian membuka sakelar silinder", "Memakai masker saja tanpa membuka katup", "Tidak perlu membuka sakelar silinder"], "ans": 0, "exp": "Buka penuh katup silinder terlebih dahulu, cek manometer dan alarm tekanan rendah, baru pasang masker dengan rapat."}, {"q": "Taksiran rentang nilai pengukuran perangkat alarm CO adalah...", "options": ["50–1000 ppm", "100–2000 ppm", "0–2000 ppm", "24–2000 ppm"], "ans": 2, "exp": "Rentang ukur detektor/alarm CO industri standar adalah 0–2000 ppm."}, {"q": "Gas oven kokas (COG) merupakan jenis...", "options": ["Gas beracun yang tidak memiliki warna dan bau", "Gas beracun yang tidak memiliki warna dan berbau (bau khas tar/amonia)", "Gas inert yang tidak memiliki warna dan bau", "Gas alam yang tidak memiliki warna dan berbau"], "ans": 1, "exp": "COG tidak berwarna namun memiliki bau menyengat khas gas batubara/tar dan bersifat beracun serta mudah meledak."}, {"q": "Saat memasuki pipa gas TRT untuk memeriksa pelat pembalik (baffle plate), tegangan listrik lampu penerangan yang digunakan adalah...", "options": ["32 V", "12 V", "36 V", "24 V"], "ans": 1, "exp": "Di dalam peralatan/pipa gas (ruang terbatas lembap/logam), tegangan lampu penerangan aman maksimal adalah 12 V."}, {"q": "Saat melakukan pemasangan dan pembongkaran blind flange dengan media gas, peralatan kerja yang digunakan harus tidak menimbulkan percikan api, yaitu...", "options": ["Peralatan kerja yang terbuat dari bahan tembaga (non-sparking)", "Peralatan kerja dari bahan besi yang telah dilumuri minyak pelumas tebal", "Peralatan kerja biasa dari baja karbon", "Jawaban A dan B benar"], "ans": 3, "exp": "Sesuai standar keselamatan gas batubara, digunakan perkakas tembaga (anti percikan) atau perkakas besi yang dilumuri gemuk/pelumas tebal jika terpaksa."}, {"q": "Bagian atas piston pada tangki penampung gas (gas holder) tipe kering harus dipasang perangkat pemantauan ... dengan sinyal ke ruang kontrol serta alarm cahaya dan bunyi.", "options": ["Tipe permanen (fixed)", "Tipe gantung", "Tipe portabel", "Tipe tanam"], "ans": 0, "exp": "Di atas piston dry gas holder wajib dipasang detektor gas tipe permanen (fixed) yang terhubung ke ruang kontrol."}, {"q": "Berapa perbandingan resusitasi jantung paru (RJP / CPR) saat melakukan pertolongan pertama pada korban henti napas?", "options": ["Rasio 30:2 (30 kompresi dada dan 2 ventilasi)", "Rasio 30:4 (30 kompresi dada dan 4 ventilasi)", "Rasio 30:6 (30 kompresi dada dan 6 ventilasi)", "Rasio 30:8 (30 kompresi dada dan 8 ventilasi)"], "ans": 0, "exp": "Standar RJP dewasa adalah 30 kali kompresi dada diikuti 2 kali napas buatan."}, {"q": "Perangkat yang dapat digunakan sebagai pemutus sumber gas yang aman dan andal adalah...", "options": ["Katup gate (gate valve)", "Katup kupu-kupu (butterfly valve)", "Katup kacamata (goggle valve) / blind plate", "Katup pembuangan (bleeder valve)"], "ans": 2, "exp": "Goggle valve (katup kacamata) dan blind flange merupakan perangkat isolasi gas yang andal; gate valve maupun butterfly valve saja tidak boleh dijadikan pemutus tunggal."}, {"q": "Yang dimaksud dengan satuan ppm adalah...", "options": ["1/10.000", "1/100.000", "1/1.000.000 (bagian per sejuta)", "1/1.000.000.000.000"], "ans": 2, "exp": "ppm (parts per million) berarti satu bagian per satu juta (1/1.000.000)."}, {"q": "Peralatan kerja mekanik yang digunakan di dalam area berisiko kebocoran gas harus terbuat dari bahan...", "options": ["Tembaga (copper / beryllium-copper)", "Aluminium", "Besi tuang", "Baja karbon biasa"], "ans": 0, "exp": "Perkakas tembaga bersifat non-sparking sehingga mencegah percikan api akibat benturan."}, {"q": "Saat pompa minyak pada stasiun pemompaan mengalami henti operasi akibat pemadaman listrik pada gas holder tipe kering, jika berhenti lebih dari ... jam, gas di dalam tangki harus dikosongkan.", "options": ["1 jam", "2 jam", "3 jam", "4 jam"], "ans": 1, "exp": "Jika seluruh pompa minyak seal berhenti lebih dari 2 jam karena mati listrik, seal minyak berisiko habis sehingga gas dalam holder wajib dibuang/dikosongkan."}, {"q": "Karakteristik utama gas batubara yaitu mudah meracuni, mudah terbakar, dan mudah meledak, terutama karena mengandung...", "options": ["CO2", "CO (dan H2/CH4)", "O2", "N2"], "ans": 1, "exp": "Karbon monoksida (CO) bersifat sangat beracun sekaligus mudah terbakar dan meledak."}, {"q": "Pada standar kode warna pipa keselamatan industri (GB 7231), warna kuning menandakan pipa...", "options": ["Oksigen", "Uap (Steam)", "Air", "Gas mudah terbakar / Nitrogen (sesuai bank soal: Nitrogen/Gas)"], "ans": 3, "exp": "Dalam kunci bank soal ini, warna kuning dikaitkan dengan pipa gas/nitrogen (catatan: pipa gas batubara umumnya hitam/kuning tergantung standar lokal pabrik)."}, {"q": "Pemberi instruksi sementara di lokasi saat terjadi insiden selama kegiatan maintenance pada tangki penampung gas adalah...", "options": ["Staf operasional", "Kepala operasional", "Kepala tim maintenance", "Penanggung jawab kerja / proyek (Project Leader)"], "ans": 3, "exp": "Penanggung jawab proyek/pekerjaan bertindak sebagai komandan lapangan sementara saat terjadi insiden."}, {"q": "Periode pengujian / kalibrasi wajib untuk perangkat alarm dan detektor CO adalah setiap...", "options": ["3 bulan", "6 bulan", "12 bulan (1 tahun)", "24 bulan"], "ans": 2, "exp": "Detektor/alarm CO wajib dikalibrasi/diuji berkala minimal setiap 12 bulan (1 tahun)."}, {"q": "Kondisi di bawah ini yang dapat memicu terjadinya insiden ledakan gas yaitu...", "options": ["Berada dalam wadah atau ruang tertutup", "Campuran antara udara dan gas mencapai rasio batas ledak tertentu", "Berkontak dengan api atau benda bersuhu penyalaan", "Jawaban A, B, dan C benar"], "ans": 3, "exp": "Ketiga syarat tersebut harus terpenuhi bersamaan untuk menghasilkan ledakan gas."}, {"q": "Di bawah ini yang TIDAK termasuk dalam alat pelindung/penyelamat khusus media gas adalah...", "options": ["Resuscitator oksigen", "Senter tahan ledakan (explosion-proof flashlight)", "Alat pendeteksi CO", "Respirator udara (SCBA)"], "ans": 1, "exp": "Senter tahan ledakan adalah alat penerangan kerja, sedangkan resuscitator, detektor CO, dan respirator adalah alat proteksi/keselamatan gas."}, {"q": "Cara pemakaian alat pendeteksi CO portabel yang benar saat bekerja adalah...", "options": ["Diikat di pinggang", "Dipegang terus di tangan", "Diletakkan di dalam tas kerja", "Diletakkan/dijepit di luar saku atas seragam kerja (dekat zona pernapasan)"], "ans": 3, "exp": "Detektor CO portabel harus dipasang di saku dada bagian luar dekat zona pernapasan dan tidak boleh tertutup kain/tas."}, {"q": "Sudut kemiringan pemasangan pipa gas di atas tanah (overhead pipeline) umumnya sebesar...", "options": ["2–5‰ (atau ditulis 2–5% pada bank soal)", "3–7%", "1–10%", "4–10%"], "ans": 0, "exp": "Pipa gas dipasang miring (standar 2–5‰) agar kondensat air mengalir lancar menuju drainer."}, {"q": "Komponen racun utama yang terkandung di dalam gas batubara adalah...", "options": ["CO (Karbon Monoksida)", "CO2", "N2", "H2"], "ans": 0, "exp": "CO mengikat hemoglobin 200–300 kali lebih kuat daripada oksigen sehingga menyebabkan hipoksia jaringan."}, {"q": "Waktu kerja yang diperbolehkan saat konsentrasi CO di udara sebesar 0,12 g/Nm3 (setara ~100 ppm; mendekati 200 mg/Nm3) adalah...", "options": ["1 jam", "0,5 jam", "15 menit", "25 menit"], "ans": 2, "exp": "Sesuai ketentuan keselamatan kerja gas, paparan tinggi di atas ambang 100–160 ppm dibatasi maksimal 15–20 menit."}, {"q": "Uji ledakan gas (explosion test) sebelum pekerjaan panas atau penyalaan harus dilakukan secara berturut-turut sebanyak...", "options": ["1 kali", "2 kali", "3 kali", "4 kali"], "ans": 2, "exp": "Uji ledakan wajib dilakukan 3 kali berturut-turut dan semuanya harus dinyatakan lulus (tidak meledak)."}, {"q": "Keracunan gas batubara biasanya dibagi menjadi dua kategori utama, yaitu keracunan akut dan...", "options": ["Keracunan kronis", "Keracunan subakut", "Keracunan ringan", "Keracunan sedang"], "ans": 0, "exp": "Berdasarkan durasi paparannya, keracunan gas dibagi menjadi keracunan akut (mendadak) dan keracunan kronis (jangka panjang)."}, {"q": "Kapasitas kabinet pengaman (safety capacity) bagian atas dan bawah tangki penampung gas tanur kokas tipe basah yaitu ... dari total volume tangki.", "options": ["5%", "10%", "15%", "20%"], "ans": 1, "exp": "Batas volume aman atas dan bawah pada wet gas holder adalah 10% dari kapasitas totalnya."}, {"q": "Di bawah ini yang dapat digunakan secara tersendiri sebagai perangkat pemutus media gas secara aman adalah...", "options": ["Katup gate", "Blind flange (pelat buta)", "Katup inspeksi / check valve", "Water seal saja"], "ans": 1, "exp": "Blind flange (pelat buta) atau goggle valve dapat mengisolasi aliran gas secara fisik dan positif 100%."}, {"q": "Saat konsentrasi CO di udara lebih dari ... ppm, personel tidak diperbolehkan memasuki tangki penampung gas tanpa pelindung pernapasan khusus.", "options": ["24 ppm", "40 ppm", "60 ppm", "80 ppm"], "ans": 0, "exp": "Batas aman masuk fasilitas gas tanpa respirator adalah kadar CO ≤ 24 ppm dan O2 19,5–23%."}, {"q": "Alat yang DILARANG keras dibawa masuk ke dalam tangki penampung gas adalah...", "options": ["Perangkat alarm portabel", "Senter tahan ledakan", "Respirator", "Korek api / pemantik"], "ans": 3, "exp": "Korek api dan benda pemicu percikan api dilarang keras dibawa masuk ke fasilitas gas."}, {"q": "Ketinggian pipa pelepasan gas darurat (emergency bleeder) pada tangki penampung gas harus...", "options": ["Mendatar dengan tangki penampung gas", "Lebih tinggi 2 m dari tangki penampung gas", "Lebih tinggi 4 m dari tangki penampung gas", "Lebih tinggi 3 m dari tangki penampung gas"], "ans": 2, "exp": "Pipa pelepasan darurat gas holder harus menjulang minimal 4 meter lebih tinggi dari atap tangki."}, {"q": "Level minyak pada alur seal piston tangki penampung gas tipe kering harus dijaga dalam kisaran...", "options": ["600–700 mm", "700–750 mm", "750–850 mm", "800–850 mm"], "ans": 2, "exp": "Tinggi level minyak seal pada piston dry gas holder harus dijaga antara 750–850 mm untuk mencegah kebocoran gas melewati piston."}, {"q": "Tidak boleh ada sumber api terbuka dalam jarak ... m di sekitar titik pelepasan gas saat pertukaran media (purging) serta operasi gas.", "options": ["20 m", "25 m", "30 m", "50 m"], "ans": 2, "exp": "Radius 30 meter dari titik pelepasan gas harus bebas dari nyala api terbuka."}, {"q": "Sebelum melakukan pekerjaan pengelasan/pemotongan di area gas, wajib membuat...", "options": ["Surat izin pekerjaan berbahaya (work permit)", "Surat izin ruang terbatas", "Surat izin pekerjaan ketinggian", "Surat izin pekerjaan panas (Hot Work Permit) media gas"], "ans": 3, "exp": "Pekerjaan pengelasan di area gas wajib dilengkapi Hot Work Permit khusus area gas setelah uji konsentrasi lulus."}, {"q": "Peralatan gas apa saja yang diperiksa saat melakukan pemeriksaan rutin harian?", "options": ["Kolam limbah saja", "Pompa saja", "Tiang pipa gas saja", "Semua peralatan dan fasilitas yang berhubungan dengan sistem gas"], "ans": 3, "exp": "Inspeksi harian mencakup seluruh jalur pipa, katup, drainer, kompensator, penyangga, instrumen, dan peralatan bantu gas."}, {"q": "Sebelum memasukkan gas (gas-in) ke dalam pipa, kandungan oksigen (O2) dalam pipa gas harus kurang dari...", "options": ["5%", "10%", "7%", "1%"], "ans": 3, "exp": "Setelah purging dengan nitrogen/uap, kadar O2 di dalam pipa harus < 1% sebelum gas batubara dialirkan."}, {"q": "Detektor gas bertujuan untuk...", "options": ["Mendeteksi tekanan air", "Mendeteksi asap cerobong", "Mendeteksi konsentrasi gas", "Mendeteksi kelembapan udara"], "ans": 2, "exp": "Detektor gas berfungsi mengukur konsentrasi gas (seperti CO, O2, atau gas mudah terbakar) secara real-time."}, {"q": "Minimal berapa orang yang diperbolehkan beroperasi atau melakukan inspeksi di area gas?", "options": ["1 orang", "2 orang (berpasangan)", "3 orang", "4 orang"], "ans": 1, "exp": "Aturan dasar keselamatan gas melarang keras bekerja/inspeksi sendirian; minimal harus 2 orang."}, {"q": "Kadar oksigen (O2) yang aman saat bekerja di ruang tertutup (confined space) berada pada kisaran...", "options": ["19,5–23% (atau 23,5%)", "15–18%", "12–15%", "12–20%"], "ans": 0, "exp": "Udara normal mengandung ~20,9% O2; batas aman kerja ruang terbatas adalah 19,5% hingga 23%."}, {"q": "Tujuan utama dari keselamatan dan kesehatan kerja (K3) adalah...", "options": ["Mengurangi/mencegah tingkat kecelakaan dan penyakit akibat kerja", "Mengurangi beban pekerja", "Menambah pendapatan pekerja", "Menyeimbangkan beban pekerja"], "ans": 0, "exp": "K3 bertujuan melindungi tenaga kerja dan aset produksi dengan menekan angka kecelakaan hingga nol."}, {"q": "Di bawah ini adalah prinsip utama K3, KECUALI...", "options": ["Setiap pekerjaan bisa dilakukan dengan selamat", "Kecelakaan pasti ada penyebabnya", "Penyebab kecelakaan harus dicegah/ditiadakan", "Kecelakaan adalah takdir/nasib semata"], "ans": 3, "exp": "Dalam prinsip K3 modern, kecelakaan bukan takdir melainkan akibat kegagalan pengendalian bahaya yang dapat dicegah."}, {"q": "Berikut ini merupakan langkah pencegahan penyakit akibat kerja, KECUALI...", "options": ["Pemeriksaan kesehatan karyawan (MCU)", "Pendidikan dan penyuluhan kesehatan", "Penjelasan keselamatan sebelum bekerja (safety briefing)", "Golongan fisik"], "ans": 3, "exp": "Golongan fisik adalah jenis faktor bahaya lingkungan kerja, bukan langkah pencegahan."}, {"q": "Kejadian tak terduga dan tidak terkendali yang menyebabkan kerusakan peralatan, bahan, maupun cedera pekerja disebut...", "options": ["Kerugian kerja", "Kerusakan kerja", "Kecelakaan kerja", "Fatal kerja"], "ans": 2, "exp": "Definisi standar kecelakaan kerja mencakup insiden tak terduga yang menimbulkan cedera maupun kerusakan properti."}, {"q": "Tujuan pemeriksaan kesehatan sebelum bekerja (pre-employment MCU) adalah...", "options": ["Memastikan pekerja berada dalam kondisi kesehatan terbaik", "Memastikan tidak memiliki penyakit menular", "Sebagai acuan dasar riwayat kesehatan selama bekerja", "Semua jawaban A, B, dan C benar"], "ans": 3, "exp": "MCU awal memastikan fit-to-work, mencegah penularan, dan menjadi baseline medis karyawan."}, {"q": "Pemeriksaan kesehatan tenaga kerja meliputi...", "options": ["Pemeriksaan kesehatan awal dan berkala", "Pemeriksaan kesehatan berkala dan berjangka", "Pemeriksaan kesehatan awal, berkala, dan khusus", "Pemeriksaan kesehatan awal, berjangka, dan khusus"], "ans": 2, "exp": "Sesuai regulasi K3, pemeriksaan kesehatan meliputi awal (sebelum kerja), berkala (rutin), dan khusus (area risiko tertentu)."}, {"q": "Penyebab langsung (immediate cause) dari kecelakaan kerja adalah...", "options": ["Tindakan tidak aman (unsafe action) dan kondisi tidak aman (unsafe condition)", "Faktor pekerjaan saja", "Faktor pekerjaan dan faktor individu (basic cause)", "Faktor individu saja"], "ans": 0, "exp": "Dalam teori domino Heinrich/Bird, immediate cause terdiri dari unsafe act dan unsafe condition."}, {"q": "Empat metode pemadaman kebakaran meliputi...", "options": ["Cooling, smooting, breaking chain reaction, starvation", "Cooling, smoothing, breaking chain reaction", "Breaking news reaction, cooling, starvation, smothering", "Cooling, smothering, starvation, dan breaking chain reaction"], "ans": 3, "exp": "Empat metode pemadaman api: pendinginan (cooling), penyelimutan/isolasi O2 (smothering), pemutusan bahan bakar (starvation), dan pemutusan rantai reaksi kimia."}, {"q": "Alasan perusahaan harus mengelola keselamatan kerja (safety) di tempat kerja adalah...", "options": ["Mencegah cedera pada pekerja", "Meningkatkan keuntungan dan menjaga reputasi perusahaan", "Memenuhi peraturan perundang-undangan yang berlaku", "Semua jawaban A, B, dan C benar"], "ans": 3, "exp": "Pengelolaan K3 mencakup aspek kemanusiaan, kepatuhan hukum, dan keberlanjutan bisnis."}, {"q": "Kategori bahaya di tempat kerja mencakup...", "options": ["Bahaya ergonomi (stres fisik dan psikis)", "Bahaya mekanis, kimia, dan biologi", "Bahaya psikososial, tingkah laku, dan kelistrikan", "Semua jawaban A, B, dan C benar"], "ans": 3, "exp": "Seluruh aspek fisik, kimia, biologi, mekanis, listrik, ergonomi, dan psikososial termasuk kategori bahaya K3."}, {"q": "Apa kepanjangan dari K3?", "options": ["Kesehatan dan Keselamatan Kerja", "Kerja, Kerja, dan Kerja", "Kesehatan, Kerja, dan Kebersamaan", "Kebersamaan, Kesehatan, dan Kerja"], "ans": 0, "exp": "K3 adalah Kesehatan dan Keselamatan Kerja."}, {"q": "Rambu keselamatan berbentuk lingkaran biru dalam standar K3 memiliki arti...", "options": ["Memberi perintah wajib untuk ditaati (Mandatory)", "Memberi perintah untuk diabaikan", "Larangan keras", "Peringatan bahaya"], "ans": 0, "exp": "Warna biru pada rambu K3 berarti kewajiban/perintah yang harus dipatuhi (misal: wajib memakai APD)."}, {"q": "Berikut adalah hak perusahaan dalam Peraturan Perusahaan, KECUALI...", "options": ["Memberikan perintah kerja", "Memerintahkan kerja lembur sesuai ketentuan", "Mutasi dan demosi", "Menyampaikan keluh kesah dan saran kepada karyawan"], "ans": 3, "exp": "Menyampaikan keluh kesah dan saran adalah hak karyawan kepada perusahaan."}, {"q": "Pelanggaran yang termasuk tingkat Surat Peringatan Pertama dan Terakhir (SPPT) adalah...", "options": ["Mangkir kerja 2 hari", "Mengemudikan unit/alat milik perusahaan tanpa SIM dan SIMPER", "Tidur selama jam kerja", "Mangkir 5 hari berturut-turut"], "ans": 1, "exp": "Mengoperasikan unit/alat berat tanpa SIM dan SIMPER merupakan pelanggaran keselamatan berat yang dikenakan SPPT."}, {"q": "Peraturan Perusahaan adalah peraturan tertulis yang dibuat oleh perusahaan yang memuat pedoman tentang...", "options": ["Hak dan kewajiban perusahaan dan karyawan", "Perselisihan hubungan industrial semata", "Menciptakan lapangan kerja", "Hak dan kewajiban pemerintah"], "ans": 0, "exp": "Peraturan Perusahaan mengatur syarat kerja, tata tertib, serta hak dan kewajiban antara perusahaan dan karyawan."}, {"q": "Sebelum mogok kerja dilakukan secara sah, pemberitahuan tertulis wajib disampaikan selambat-lambatnya berapa hari sebelumnya?", "options": ["4 hari", "5 hari", "6 hari", "7 hari kerja"], "ans": 3, "exp": "Sesuai UU Ketenagakerjaan, pemberitahuan mogok kerja wajib disampaikan sekurang-kurangnya 7 hari kerja sebelum pelaksanaan."}, {"q": "Berikut ini yang termasuk hak karyawan adalah, KECUALI...", "options": ["Imbal jasa (upah)", "Waktu istirahat dan cuti", "Mengundurkan diri sesuai prosedur", "Membayar upah"], "ans": 3, "exp": "Membayar upah adalah kewajiban perusahaan, bukan hak karyawan."}, {"q": "[MG Paket A] Untuk pipa gas dengan diameter lebih kecil dari ..., Anda dapat langsung menutup katup gas dan memotong sumber gas untuk memadamkan api kebakaran kecil.", "options": ["80 mm", "100 mm", "150 mm", "200 mm"], "ans": 1, "exp": "Untuk pipa berdiameter < 100 mm yang terbakar, katup sumber gas dapat langsung ditutup. Untuk pipa ≥ 100 mm, tekanan harus diturunkan bertahap (dijaga tetap positif > 50–100 Pa) sambil memadamkan api agar udara tidak tersedot masuk."}, {"q": "[MG Paket A] Fasilitas gas yang sering dioperasikan (seperti katup tinggi atau platform inspeksi) harus dilengkapi dengan...", "options": ["Tangga", "Platform kerja", "Pagar pengaman (guardrail)", "Semua jawaban A, B, dan C benar"], "ans": 3, "exp": "Fasilitas gas yang rutin dioperasikan harus memiliki tangga akses, platform kerja, dan pagar pengaman standar."}, {"q": "[MG Paket A] Ketika menemukan seseorang yang mengalami keracunan gas parah di area gas, tindakan pertolongan yang tepat adalah...", "options": ["Segera meninggalkan lokasi tanpa menolong", "Pakai pelindung diri, evakuasi ke udara segar, segera hubungi klinik kesehatan, beri napas buatan/RJP bila henti napas, dan hubungi atasan", "Langsung melepas masker respirator penolong di lokasi", "Menyiram korban dengan air dingin di dalam area gas"], "ans": 1, "exp": "Penolong wajib memakai SCBA/respirator, memindahkan korban ke area berventilasi segar, menghubungi tim medis/atasan, dan melakukan RJP jika korban henti napas."}, {"q": "[MG Paket A] Ketika menyalakan api di tungku (furnace), sistem pembakaran di tungku memiliki tekanan negatif tertentu, maka prosedur penyalaan api harus...", "options": ["Nyalakan api penyala (pilot/obor) terlebih dahulu, kemudian kirimkan gas secara perlahan", "Kirimkan gas terlebih dahulu baru menyalakan api", "Menyalakan api dan mengirimkan gas secara bersamaan sekaligus", "Membuka katup gas penuh sebelum menyalakan pemantik"], "ans": 0, "exp": "Prinsip wajib penyalaan tungku gas adalah 'api menunggu gas' (nyalakan sumber api dulu baru buka gas) agar tidak terjadi akumulasi gas tak terbakar yang memicu ledakan."}, {"q": "[MG Paket A] Penggunaan tabung SCBA (Self-Contained Breathing Apparatus) standar dapat membantu pekerja bernapas selama...", "options": ["10–15 menit", "1–2 jam", "30–45 menit", "3–4 jam"], "ans": 2, "exp": "Tabung SCBA standar (6,8 liter, 30 MPa) memberikan suplai udara efektif sekitar 30–45 menit tergantung laju pernapasan pekerja."}, {"q": "[MG Paket B] Di bawah ini adalah jenis-jenis gas yang umum dijumpai di area pabrik baja/nikel, KECUALI...", "options": ["CO (Karbon Monoksida)", "H2O (Air)", "CO2 (Karbon Dioksida)", "H2S (Hidrogen Sulfida)"], "ans": 1, "exp": "H2O pada suhu ruang adalah air (cairan), bukan gas."}, {"q": "[MG Paket B] Jarak aman antar dua petugas saat melakukan inspeksi patroli peralatan gas adalah...", "options": ["1–2 meter", "3–5 meter", "6–10 meter", "10 meter ke atas"], "ans": 1, "exp": "Petugas inspeksi harus berjalan berpasangan dengan jarak sekitar 3–5 meter agar saling mengawasi namun tidak tumbang bersamaan jika ada kebocoran mendadak."}, {"q": "[MG Paket B] Sebelum personel diizinkan bekerja mandiri di area gas, syarat wajib yang harus dipenuhi adalah...", "options": ["Lulus pendidikan S1", "Ahli mengelas", "Lulus ujian pelatihan keselamatan gas", "Memiliki SIM A"], "ans": 2, "exp": "Setiap personel area gas wajib mengikuti pelatihan K3 gas dan lulus ujian sertifikasi pengetahuan gas."}, {"q": "[MG Paket B] Apa bahayanya bagi tubuh manusia ketika konsentrasi karbon monoksida mencapai 5000 ppm di ruang kerja?", "options": ["Selama 30 menit hanya merasa sakit kepala ringan", "Selama 30 menit langsung koma ringan", "Kematian dalam waktu 60 menit", "Kematian cepat dalam waktu 20–30 menit (bahkan hitungan menit)"], "ans": 3, "exp": "Konsentrasi CO ≥ 5000 ppm sangat mematikan dan dapat menyebabkan kehilangan kesadaran serta kematian dalam hitungan menit (20–30 menit)."}];
+    const MULTI_DATA = [{"q": "Hal-hal yang TIDAK BOLEH dilakukan di dalam area gas meliputi...", "options": ["Bersinggah / nongkrong tanpa kepentingan", "Tidur", "Berbincang-bincang santai", "Menghangatkan badan di dekat pipa/fasilitas gas"], "ans": [0, 1, 2, 3], "exp": "Area gas adalah zona bahaya; dilarang singgah, tidur, mengobrol, maupun menghangatkan badan di sekitar fasilitas gas."}, {"q": "Bagaimana cara melakukan pengawasan saat melakukan pekerjaan panas (hot work) pada peralatan gas?", "options": ["Memeriksa izin kerja panas (Hot Work Permit) dan memastikan langkah aman telah dilakukan", "Memeriksa apakah kegiatan blowing/purging telah dilakukan dan perangkat pentanahan (grounding) berfungsi aman", "Memeriksa apakah di sekitar lokasi kerja terdapat bahan mudah terbakar dan meledak", "Meningkatkan ventilasi mekanik semata tanpa pengukuran", "Melakukan pengukuran konsentrasi gas apakah telah memenuhi standar aman (CO ≤ 24 ppm / uji ledak lulus)"], "ans": [0, 1, 2, 4], "exp": "Pengawas hot work wajib mengecek permit, hasil purging & grounding, sterilisasi area dari bahan mudah terbakar, serta pengukuran konsentrasi gas."}, {"q": "Penolong insiden ledakan/kebocoran gas harus melakukan hal berikut untuk mencegah terjadinya keracunan gas...", "options": ["Melakukan perlindungan diri (memakai SCBA/respirator)", "Membawa alat pendeteksi gas", "Membawa alat komunikasi (HT anti ledakan)", "Saling melindungi dan mengawasi (buddy system)"], "ans": [0, 1, 2, 3], "exp": "Tim penyelamat wajib memakai APD pernapasan lengkap, detektor gas, alat komunikasi, dan bekerja dalam tim yang saling mengawasi."}, {"q": "Manajemen tanggap darurat terdiri dari tahapan...", "options": ["Pencegahan (Prevention)", "Persiapan (Preparedness)", "Penanggulangan / Respons (Response)", "Pemulihan (Recovery)", "Pemutusan"], "ans": [0, 1, 2, 3], "exp": "Empat pilar manajemen darurat adalah Pencegahan, Persiapan, Penanggulangan, dan Pemulihan."}, {"q": "Alat pelindung dan peralatan khusus yang digunakan saat melakukan pekerjaan yang melibatkan media gas terdiri dari...", "options": ["Respirator / SCBA", "Perangkat alarm / detektor gas", "Peralatan kerja anti ledakan (non-sparking)", "Palu besi biasa", "Lampu penerangan anti ledakan (explosion-proof)"], "ans": [0, 1, 2, 4], "exp": "Palu besi biasa dilarang karena dapat memicu percikan api saat membentur logam."}, {"q": "Insiden keracunan gas dibagi menjadi tingkatan...", "options": ["Insiden keracunan tingkat ringan", "Insiden keracunan tingkat sedang", "Insiden keracunan tingkat berat", "Insiden keracunan tingkat khusus"], "ans": [0, 1, 2], "exp": "Secara klinis dan regulasi keselamatan gas, keracunan gas dibagi menjadi ringan, sedang, dan berat."}, {"q": "Metode pemadaman api pada alat pemadam api yang biasa digunakan meliputi...", "options": ["Metode pendinginan (cooling)", "Metode terisolasi / pemisahan bahan bakar (starvation)", "Metode tersendak / penyelimutan oksigen (smothering)", "Metode penghambatan reaksi kimia (chemical inhibition)"], "ans": [0, 1, 2, 3], "exp": "Keempat prinsip pemadaman segitiga/tetrahedron api adalah cooling, starvation, smothering, dan chemical inhibition."}, {"q": "Kebijakan perlindungan kebakaran nasional menerapkan prinsip...", "options": ["Keselamatan / Pencegahan pertama (Prevention first)", "Penyelamatan petualangan (nekat)", "Kombinasi pencegahan dan pemadaman/eliminasi", "Penyelamatan kedua"], "ans": [0, 2], "exp": "Prinsip penanggulangan kebakaran adalah mengutamakan pencegahan yang dipadukan dengan kesiapan pemadaman."}, {"q": "Persyaratan operator terhadap peralatan yang dioperasikan adalah...", "options": ["Rapi", "Bersih", "Terlumasi dengan baik (Pelumas)", "Aman / Keselamatan terjaga"], "ans": [0, 1, 2, 3], "exp": "Empat syarat dasar perawatan operator (4S/TPM): Rapi, Bersih, Terlumasi, dan Aman."}, {"q": "Tanda-tanda / rambu keselamatan di tempat kerja dibagi menjadi...", "options": ["Tanda larangan (merah)", "Tanda peringatan (kuning)", "Tanda perintah / wajib (biru)", "Tanda pengingat / informasi darurat (hijau)", "Tanda tangan"], "ans": [0, 1, 2, 3], "exp": "Empat kategori rambu keselamatan standar: Larangan, Peringatan, Perintah, dan Informasi/Pengingat."}, {"q": "Berikut ini pihak yang bertanggung jawab terhadap pelaksanaan K3 di tempat kerja yaitu...", "options": ["Manajemen", "Pengawas / Supervisor", "Petugas K3 (Safety Officer)", "Investor", "Masyarakat sekitar"], "ans": [0, 1, 2], "exp": "Manajemen, pengawas lapangan, dan petugas K3 memegang tanggung jawab langsung atas keselamatan operasional di tempat kerja."}, {"q": "Berikut hal-hal yang perlu dilaksanakan karyawan ketika masuk kerja...", "options": ["Karyawan wajib menggunakan APD selama bekerja", "Karyawan wajib memakai ID card", "Karyawan wajib melakukan absensi (face print / fingerprint)", "Karyawan wajib datang tepat waktu", "Karyawan wajib meminjamkan APD kepada rekan kerja"], "ans": [0, 1, 2, 3], "exp": "APD bersifat personal; karyawan wajib memakai APD masing-masing, ID card, absensi, dan hadir tepat waktu."}, {"q": "Gejala keracunan gas tingkat sedang adalah...", "options": ["Seluruh tubuh lemah", "Kesadaran awal masih ada tetapi tidak memiliki kemampuan menolong diri sendiri", "Kesadaran melemah, mengantuk berat, inkontinensia, bahkan pingsan", "Benar-benar kehilangan kesadaran dalam (koma)"], "ans": [0, 1, 2], "exp": "Pada keracunan sedang, korban lemah total, tidak mampu menyelamatkan diri sendiri, dan mengalami penurunan kesadaran hingga pingsan singkat."}, {"q": "Gejala keracunan gas tingkat ringan adalah...", "options": ["Sakit kepala, pusing, mual, dan muntah", "Kesadaran awal jelas tetapi tidak ada kemampuan menolong diri sendiri", "Seluruh tubuh terasa lemah / telinga berdenging", "Benar-benar kehilangan kesadaran"], "ans": [0, 2], "exp": "Keracunan ringan ditandai sakit kepala, pusing, mual, muntah, dan badan lemas, namun korban masih sadar penuh dan mampu mengevakuasi diri."}, {"q": "Gejala keracunan gas tingkat berat adalah...", "options": ["Seluruh tubuh lemah ringan", "Edema (pembengkakan) otak dan koma dalam", "Gagal napas", "Edema paru-paru dan pendarahan saluran pencernaan"], "ans": [1, 2, 3], "exp": "Keracunan berat ditandai koma dalam, kejang, edema otak, edema paru, gagal napas, hingga ancaman kematian."}, {"q": "Alarm CO atau detektor dilarang berkontak langsung dengan...", "options": ["Suhu tinggi", "Bahan minyak / pelumas", "Gas berbahaya (konsentrasi ekstrem yang merusak sensor)", "Air / cairan"], "ans": [0, 1, 3], "exp": "Sensor elektrokimia detektor CO dapat rusak jika terkena suhu ekstrem, minyak/pelarut organik, atau terendam air."}, {"q": "Karakteristik utama dari gas batubara (khususnya komponen CO) adalah...", "options": ["Tidak berwarna", "Tidak berbau (pada CO murni / BFG)", "Mudah menimbulkan keracunan", "Berwarna pekat"], "ans": [0, 1, 2], "exp": "Gas CO bersifat tidak berwarna, tidak berbau, dan sangat beracun."}, {"q": "Faktor penyebab terjadinya insiden ledakan gas adalah...", "options": ["Gas tercampur dengan udara mencapai rasio batas ledak (LEL–UEL)", "Terdapat sumber api, nyala api, atau percikan api mencapai suhu penyalaan", "Berada dalam wadah atau ruang tertutup", "Adanya gas inert N2 dan CO2"], "ans": [0, 1, 2], "exp": "Campuran gas-udara dalam batas ledak + sumber penyalaan + ruang terkurung memicu ledakan."}, {"q": "Unsur pemicu terjadinya pembakaran (Segitiga Api) adalah...", "options": ["CO2", "Bahan mudah terbakar (Fuel)", "Oksidator / Oksigen (O2)", "Sumber api / panas (Heat)"], "ans": [1, 2, 3], "exp": "Segitiga api terdiri dari bahan bakar, oksigen/oksidator, dan sumber panas."}, {"q": "Korban keracunan gas dapat dievakuasi/diangkut dari lokasi bahaya dengan metode...", "options": ["Dua orang penolong mengangkat depan-belakang", "Dua orang penolong mengusung korban menggunakan tangan sebagai tandu", "Satu orang penolong mengangkat korban di bahu (fireman's carry)", "Menggunakan tandu sebagai alat pengangkut"], "ans": [0, 1, 2, 3], "exp": "Semua teknik evakuasi darurat tersebut dapat digunakan sesuai kondisi medan dan jumlah penolong."}, {"q": "Bagaimana cara melakukan perawatan terhadap peralatan gas?", "options": ["Terencana dan mengadakan pemeriksaan rutin", "Melakukan pengujian berkala", "Pembersihan peralatan secara berkala", "Menunjuk personel khusus yang bertanggung jawab untuk perawatan rutin"], "ans": [0, 1, 2, 3], "exp": "Pemeliharaan sistem gas harus terjadwal, teruji, bersih, dan memiliki PIC khusus yang bertanggung jawab."}, {"q": "Contoh pemadaman api dengan cara Starvation (menghentikan suplai bahan bakar) adalah...", "options": ["Menutup drum yang terbakar (smothering)", "Memadamkan api dengan air (cooling)", "Menghentikan suplai bahan bakar ke titik api", "Memutuskan aliran bahan bakar yang menuju tempat kebakaran"], "ans": [2, 3], "exp": "Starvation dilakukan dengan menutup katup atau memutus pasokan bahan bakar menuju sumber api."}, {"q": "APAR yang disediakan di suatu lokasi hanya efektif untuk memadamkan api tahap awal karena...", "options": ["Jumlah media/isi APAR terbatas", "Mampu memadamkan kebakaran besar", "Jangka waktu semprot yang lama", "Jarak semprot yang terbatas"], "ans": [0, 3], "exp": "APAR memiliki kapasitas media terbatas (umumnya habis dalam 10–25 detik) dan jarak jangkau semprot yang pendek."}, {"q": "Langkah aman yang harus dilakukan saat konsentrasi CO di lokasi kerja berada di bawah 160 ppm (di atas 24 ppm) adalah...", "options": ["Meningkatkan ventilasi mekanik", "Menjaga ventilasi alami tetap lancar", "Melakukan sistem pergantian shift/rotasi kerja sesuai batas waktu paparan", "Memakai masker kain biasa"], "ans": [0, 1, 2], "exp": "Ventilasi harus ditingkatkan dan waktu kerja dibatasi/dirotasi; masker kain biasa tidak menyaring gas CO."}, {"q": "Hal yang DILARANG dilakukan setelah terjadi insiden gas adalah...", "options": ["Bekerja secara sembrono tanpa prosedur", "Memberikan pertolongan dalam kondisi bahaya tanpa APD pernapasan", "Menghentikan gas booster jika tekanan harus dijaga positif (tergantung skenario)", "Menghentikan penyegelan nitrogen"], "ans": [0, 1], "exp": "Tindakan nekat/sembrono dan menolong korban tanpa respirator adalah penyebab utama jatuhnya korban susulan."}, {"q": "Apa saja karakteristik bahaya utama pada gas batubara?", "options": ["Mudah menimbulkan insiden keracunan", "Mudah menimbulkan insiden kebakaran", "Mudah menimbulkan insiden ledakan", "Mudah membeku di suhu ruang"], "ans": [0, 1, 2], "exp": "Tiga bahaya utama gas batubara: beracun, mudah terbakar, dan mudah meledak."}, {"q": "Bangunan apa saja yang DILARANG didirikan di dalam area gas?", "options": ["Ruang rapat", "Ruang aktivitas / kantor", "Ruang istirahat / mess", "Ruang ganti pakaian"], "ans": [0, 1, 2, 3], "exp": "Dilarang mendirikan ruang rapat, kantor, ruang istirahat, maupun ruang ganti di zona berbahaya gas."}, {"q": "Dilarang melakukan pelepasan gas (venting/blowing) pada kondisi atau lokasi berikut...", "options": ["Saat hari hujan lebat", "Saat badai petir (risiko sambaran petir memicu ledakan gas)", "Di dalam ruangan tertutup / dalam gedung pabrik", "Melalui cerobong pelepasan tinggi di cuaca cerah"], "ans": [0, 1], "exp": "Pelepasan gas ke atmosfer dilarang keras saat cuaca hujan/badai petir maupun di dalam ruangan tertutup."}, {"q": "Pelepasan gas (bleeding/venting) pada sistem gas terbagi menjadi...", "options": ["Pelepasan gas untuk kegiatan blowing / purging", "Pelepasan gas yang berlebihan (over-pressure relief)", "Pelepasan gas setelah terjadi insiden / darurat", "Pelepasan gas umum sembarangan"], "ans": [0, 1, 2], "exp": "Tiga jenis pelepasan gas resmi: pelepasan blowing/purging, pelepasan kelebihan tekanan (surplus), dan pelepasan darurat/insiden."}, {"q": "Wajib melakukan pengujian terhadap parameter apa saja sebelum pekerja masuk ke dalam fasilitas gas?", "options": ["Kadar oksigen (O2: 19,5–23%)", "Kadar karbon monoksida (CO ≤ 24 ppm)", "Kadar nitrogen (N2) secara langsung", "Uji ledak gas mudah terbakar (LEL)"], "ans": [0, 1], "exp": "Sebelum masuk fasilitas gas wajib diuji kadar O2 dan kadar CO (serta uji ledak jika diperlukan)."}, {"q": "Syarat-syarat helm keselamatan (safety helmet) sebagai alat pelindung diri meliputi...", "options": ["Tahan benturan", "Tidak mudah terbakar", "Anti air", "Mudah disesuaikan dengan ukuran kepala", "Meredam kejutan (suspensi dalam)"], "ans": [0, 1, 2, 3, 4], "exp": "Semua aspek tersebut adalah syarat standar helm keselamatan industri."}, {"q": "Sumber polusi suara (kebisingan) terutama meliputi...", "options": ["Kebisingan industri", "Kebisingan lalu lintas", "Kebisingan konstruksi", "Kebisingan aktivitas domestik/hidup"], "ans": [0, 1, 2, 3], "exp": "Keempatnya merupakan klasifikasi sumber kebisingan lingkungan."}, {"q": "Bagaimana cara mencegah terjadinya insiden kebakaran gas?", "options": ["Mencegah terjadinya kebocoran gas", "Mencegah terjadinya pencampuran gas dan udara dalam batas bakar", "Mencegah gas berkontak dengan sumber api / panas", "Mencegah gas tercampur dengan nitrogen"], "ans": [0, 1, 2], "exp": "Nitrogen justru digunakan sebagai gas inert untuk purging dan mencegah kebakaran."}, {"q": "Contoh di bawah ini yang termasuk KONDISI tidak aman (unsafe condition) adalah, KECUALI (yang merupakan TINDAKAN tidak aman)...", "options": ["Perkakas atau peralatan rusak", "Mengoperasikan kendaraan dengan ugal-ugalan", "Bersenda gurau sambil bekerja", "Tempat kerja penuh ceceran oli"], "ans": [1, 2], "exp": "Mengoperasikan kendaraan ugal-ugalan dan bersenda gurau adalah tindakan tidak aman (unsafe action), sedangkan perkakas rusak dan ceceran oli adalah kondisi tidak aman."}, {"q": "Yang termasuk bahaya potensial di area kerja adalah...", "options": ["Permukaan licin", "Kebisingan tinggi", "Pencahayaan cukup", "Bahan kimia berbahaya", "Penggunaan APD yang tepat"], "ans": [0, 1, 3], "exp": "Permukaan licin, kebisingan tinggi, dan bahan kimia berbahaya adalah bahaya potensial; pencahayaan cukup dan APD tepat adalah pengendalian."}, {"q": "Berikut manakah yang merupakan prinsip K3?", "options": ["Langkah keselamatan seadanya", "Setiap pekerjaan bisa dilakukan dengan selamat", "Kecelakaan pasti ada penyebabnya", "Penyebab kecelakaan harus dicegah/ditiadakan", "Kecelakaan adalah takdir"], "ans": [1, 2, 3], "exp": "Tiga prinsip dasar K3: semua pekerjaan dapat dilakukan selamat, kecelakaan ada penyebabnya, dan penyebabnya wajib dicegah."}, {"q": "Cedera yang umum terjadi pada pekerjaan konstruksi bangunan yaitu...", "options": ["Cedera akibat sengatan listrik", "Cedera akibat kebisingan", "Cedera akibat jatuh dari ketinggian", "Cedera akibat mekanisme peralatan", "Cedera akibat hantaman/kejatuhan benda"], "ans": [0, 2, 3, 4], "exp": "Sengatan listrik, jatuh dari ketinggian, terjepit mesin, dan tertimpa benda merupakan kecelakaan utama konstruksi."}, {"q": "Aturan keselamatan yang harus dipatuhi oleh pekerja di ruang terbatas (confined space) adalah...", "options": ["Mematuhi rencana kerja dan JSA", "Mengenakan dan menggunakan alat pelindung diri dengan benar", "Mematuhi arahan petugas pengawas (hole watcher)", "Tidak boleh masuk ruang terbatas tanpa izin kerja (Confined Space Permit)"], "ans": [0, 1, 2, 3], "exp": "Seluruh prosedur izin masuk, APD, rencana kerja, dan pengawasan wajib dipatuhi di ruang terbatas."}, {"q": "Berikut ini yang merupakan tujuan penerapan K3 adalah...", "options": ["Melindungi para pekerja dan orang lain di tempat kerja", "Hanya sebagai formalitas administrasi saja", "Menjamin agar setiap sumber produksi dapat dipakai secara aman dan efisien", "Menjamin proses produksi berjalan dengan lancar"], "ans": [0, 2, 3], "exp": "Tujuan K3 sesuai UU No. 1 Tahun 1970 meliputi perlindungan manusia, keamanan aset produksi, dan kelancaran proses."}, {"q": "Metode pemadaman kebakaran yang sering dijumpai adalah...", "options": ["Metode isolasi / pemutusan bahan bakar", "Metode pendinginan", "Metode pengurangan oksigen (penyelimutan)", "Metode pengendalian / inhibisi kimia", "Metode pemukulan"], "ans": [0, 1, 2, 3], "exp": "Empat metode ilmiah pemadaman api adalah isolasi, pendinginan, pengurangan oksigen, dan inhibisi reaksi."}, {"q": "Berikut merupakan HAK karyawan yang diatur dalam Peraturan Perusahaan...", "options": ["Berhak mendapatkan imbal jasa berupa upah atau lainnya atas pekerjaan yang dilakukan", "Berhak mendapatkan waktu istirahat kerja dan cuti sebagaimana diatur dalam PKB/PP", "Masuk bekerja tidak mengikuti pengaturan kerja perusahaan", "Berhak mendapatkan bantuan hukum/perlindungan dari perusahaan ketika mendapat masalah terkait tugas", "Berhak mengundurkan diri sesuai prosedur yang disepakati dalam PKB/PP"], "ans": [0, 1, 3, 4], "exp": "Upah, istirahat/cuti, perlindungan tugas, dan hak mengundurkan diri adalah hak sah karyawan."}, {"q": "Berikut merupakan KEWAJIBAN karyawan yang diatur dalam Peraturan Perusahaan...", "options": ["Wajib tunduk dan mengikatkan diri pada PKB/PP", "Wajib menaati instruksi, perintah, dan peraturan perusahaan baik lisan maupun tulisan", "Wajib hadir di waktu kerja dan lokasi kerja yang ditetapkan perusahaan", "Tidak wajib menggunakan APD selama bekerja", "Wajib menjaga kerahasiaan upah yang diterimanya"], "ans": [0, 1, 2, 4], "exp": "Karyawan wajib mematuhi peraturan, hadir tepat waktu, memakai APD, dan menjaga kerahasiaan data upah."}, {"q": "Berikut merupakan HAK perusahaan yang diatur dalam Peraturan Perusahaan...", "options": ["Perusahaan berhak memberikan perintah kerja kepada karyawan", "Perusahaan berhak menunda pembayaran gaji tanpa alasan", "Perusahaan berhak menentukan peraturan atau tata tertib kerja", "Perusahaan berhak menetapkan hari dan jam kerja serta waktu istirahat kerja", "Perusahaan berhak mengatur penggunaan waktu cuti dan izin meninggalkan pekerjaan"], "ans": [0, 2, 3, 4], "exp": "Perusahaan berhak mengatur operasional, tata tertib, jadwal kerja, dan persetujuan cuti, namun tidak boleh menunda gaji secara sepihak."}, {"q": "Berikut sanksi-sanksi disiplin yang diberlakukan di perusahaan...", "options": ["Surat Teguran", "Surat Peringatan I (SP 1)", "Surat Peringatan II (SP 2)", "Surat Peringatan III (SP 3)", "Pemutusan Hubungan Kerja (PHK)"], "ans": [1, 2, 3, 4], "exp": "Tingkatan sanksi formal dalam PP terdiri dari SP I, SP II, SP III, hingga PHK (di luar teguran lisan/tertulis ringan)."}, {"q": "Manakah pelanggaran yang dapat diberikan sanksi Surat Peringatan I (SP 1)?", "options": ["Mangkir kerja 2 (dua) hari", "Makan selama jam kerja tanpa seizin atasan", "Menolak mutasi tanpa alasan yang dapat diterima", "Berpakaian tidak sopan di tempat umum/kerja"], "ans": [0, 1, 3], "exp": "Mangkir 2 hari, makan saat jam kerja tanpa izin, dan berpakaian tidak sopan termasuk pelanggaran tingkat SP I."}];
+    const TF_DATA = [{"q": "Sebelum memasuki tangki penampung gas untuk melakukan pekerjaan maintenance, harus menggunakan metode pertukaran udara yang menggantikan media gas secara langsung.", "ans": false, "exp": "SALAH. Gas batubara DILARANG diganti langsung dengan udara karena akan membentuk campuran eksplosif di dalam tangki. Harus di-purging terlebih dahulu menggunakan gas inert (Nitrogen atau uap air) baru kemudian diganti udara."}, {"q": "Wajib membawa alat pendeteksi CO dan O2, melakukan langkah pengamanan, dan disertai pengawas kerja saat bekerja di area/fasilitas gas.", "ans": true, "exp": "BENAR. Detektor gas CO & O2, APD lengkap, serta pengawas khusus wajib ada setiap kali bekerja di fasilitas gas."}, {"q": "Saat peralatan dihentikan operasionalnya dan sulit untuk menjaga tekanan positif, maka harus memutuskan sumber gas secara andal dan melepaskan/membersihkan gas internal di dalam peralatan.", "ans": true, "exp": "BENAR. Jika tekanan positif tidak bisa dipertahankan, aliran gas wajib diputus positif (blind plate/goggle valve) dan sisa gas di dalamnya di-purging bersih agar udara tidak masuk bercampur gas."}, {"q": "Pastikan posisi buka/tutup sakelar atau indikator katup sama dengan label eksternal saat memasang katup.", "ans": true, "exp": "BENAR. Ketidaksesuaian indikator buka/tutup katup sangat berbahaya dan dapat memicu kesalahan operasi aliran gas."}, {"q": "Setelah penyaluran uap atau nitrogen selama 20 menit, pekerjaan panas (hot work) pada pipa dan fasilitas gas boleh langsung dilakukan tanpa pengujian.", "ans": false, "exp": "SALAH. Kelayakan hot work tidak ditentukan oleh patokan waktu 20 menit, melainkan wajib dibuktikan dengan pengujian kadar gas (uji ledak 3 kali berturut-turut lulus dan CO ≤ 24 ppm) maksimal 30 menit sebelum kerja."}, {"q": "Fungsi utama pelindung mesin (machine guarding) adalah untuk mencegah mesin dari debu.", "ans": false, "exp": "SALAH. Fungsi utama pelindung mesin adalah melindungi pekerja dari bagian mesin yang berputar/bergerak (bahaya mekanis terjepit, terpotong, terbentur)."}, {"q": "Water seal tipe V merupakan perangkat pemutus sumber gas yang sangat aman digunakan secara tersendiri.", "ans": false, "exp": "SALAH. Water seal tidak boleh digunakan secara tunggal sebagai perangkat pemutus sumber gas yang aman; harus dikombinasikan dengan katup mekanis (goggle valve / gate valve / blind plate)."}, {"q": "Saat melakukan pertukaran media (purging) pada tangki penampung gas, personel yang memasuki tangki dapat terdiri dari satu orang saja jika personel terbatas.", "ans": false, "exp": "SALAH. Dilarang keras bekerja sendirian di dalam tangki/area gas; wajib minimal 2 orang atau lebih dengan pengawas di luar."}, {"q": "Jaringan pipa gas di dalam lokasi pabrik harus terpasang label dan tanda arah aliran gas dengan jelas.", "ans": true, "exp": "BENAR. Semua pipa gas harus memiliki identitas media gas, kode warna, dan arah aliran yang jelas."}, {"q": "Wajib melakukan pemantauan posisi piston saat pengoperasian dry gas holder agar piston tidak membentur atap tangki maupun pelat dasar.", "ans": true, "exp": "BENAR. Posisi dan kemiringan piston harus terus dipantau di ruang kontrol maupun lapangan agar tidak melewati batas maksimum/minimum."}, {"q": "CO2, CO, HC, SOx, dan NO2 termasuk dalam kelompok polutan udara utama.", "ans": true, "exp": "BENAR. Senyawa-senyawa tersebut merupakan parameter utama pencemaran udara emisi industri."}, {"q": "Air limpasan dari tumpukan batu bara yang masuk ke saluran drainase termasuk salah satu bentuk pencemaran air.", "ans": true, "exp": "BENAR. Air limpasan batu bara mengandung padatan tersuspensi (TSS) dan logam berat yang mencemari badan air."}, {"q": "Polutan udara yang diemisikan dari cerobong asap pabrik termasuk ke dalam jenis pencemaran udara berdasarkan sumber area (area source).", "ans": false, "exp": "SALAH. Cerobong asap industri diklasifikasikan sebagai sumber tidak bergerak titik (point source), bukan sumber area."}, {"q": "PAC (Poly Aluminium Chloride) dan PAM (Polyacrylamide) merupakan koagulan/flokulan yang digunakan pada pengolahan air limbah di kawasan industri.", "ans": true, "exp": "BENAR. PAC berfungsi sebagai koagulan dan PAM sebagai flokulan untuk mengendapkan partikel limbah cair."}, {"q": "Peraturan Menteri Lingkungan Hidup No. 9 Tahun 2006 mengatur standar baku mutu air limbah bagi usaha dan/atau kegiatan pertambangan bijih nikel.", "ans": true, "exp": "BENAR. Permen LH No. 09 Tahun 2006 mengatur baku mutu air limbah pertambangan nikel."}, {"q": "Selama operasi pekerjaan panas (hot work), kedua kabel las (elektroda dan massa/grounding) boleh diikatkan langsung pada pipa gas.", "ans": false, "exp": "SALAH. Dilarang keras mengikat kabel las pada pipa gas karena percikan busur listrik atau arus balik dapat memanaskan dinding pipa dan memicu ledakan."}, {"q": "Sebelum pekerjaan panas dimulai, harus dilakukan deteksi konsentrasi gas dan oksigen dalam kurun waktu maksimal 30 menit sebelum operasi.", "ans": true, "exp": "BENAR. Hasil pengukuran gas berlaku maksimal 30 menit sebelum pekerjaan panas dimulai; jika tertunda lebih dari 30 menit wajib diukur ulang."}, {"q": "Selama operasi pekerjaan panas, bahan mudah terbakar dalam radius 10 meter dari titik panas harus dibersihkan atau diisolasi.", "ans": true, "exp": "BENAR. Radius minimal 10 meter dari titik pengelasan/pemotongan harus bebas dari bahan mudah terbakar."}, {"q": "Pekerjaan panas tingkat I memiliki batas jarak lebih dari 10 meter dari tepi fasilitas gas.", "ans": false, "exp": "SALAH. Pekerjaan panas langsung pada tubuh peralatan/pipa gas aktif masuk kategori Tingkat Khusus (Special Hot Work), sedangkan radius dekat fasilitas gas masuk Tingkat I/II."}, {"q": "Personel yang memasuki area gas wajib membawa perangkat alarm CO jenis portabel.", "ans": true, "exp": "BENAR. Setiap personel wajib membawa detektor/alarm CO portabel yang menyala dan terkalibrasi."}, {"q": "Saat memasuki fasilitas gas untuk bekerja, hanya perlu melakukan pengujian karbon monoksida (CO) saja dan bila lulus pekerjaan dapat langsung dimulai.", "ans": false, "exp": "SALAH. Selain kadar CO (≤ 24 ppm), kadar oksigen (19,5–23%) dan potensi gas mudah terbakar (LEL) juga wajib diuji."}, {"q": "Saat melakukan kegiatan maintenance pada peralatan gas atau di area gas minimal harus terdiri dari dua orang atau lebih (tidak termasuk pengawas kerja).", "ans": true, "exp": "BENAR. Pelaksana kerja minimal 2 orang dan tetap wajib didampingi pengawas keselamatan khusus."}, {"q": "Sekurang-kurangnya terdapat 3 karyawan yang akan dipimpin oleh personel yang dipromosikan pada jabatan barunya.", "ans": false, "exp": "SALAH. Pernyataan ini salah sesuai ketentuan struktur organisasi/promosi perusahaan."}, {"q": "Perusahaan memiliki hak untuk melakukan demosi kepada karyawan yang pernah mendapatkan Surat Peringatan 2 (SP 2) ke atas.", "ans": true, "exp": "BENAR. Sesuai Peraturan Perusahaan, karyawan dengan sanksi SP 2 ke atas dapat dikenakan sanksi administratif berupa demosi."}, {"q": "Simbol K3 yang berwarna kuning menandakan peringatan kewaspadaan (warning).", "ans": true, "exp": "BENAR. Kuning adalah warna standar peringatan bahaya dan kewaspadaan."}, {"q": "Upaya pencegahan lebih baik daripada pengobatan terhadap kecelakaan kerja, dan sebagai alternatif terakhir dalam hierarki pengendalian bahaya adalah Alat Pelindung Diri (APD).", "ans": true, "exp": "BENAR. Hierarki pengendalian bahaya: Eliminasi → Substitusi → Rekayasa Teknik → Administrasi → APD (pilihan terakhir)."}, {"q": "Setiap kecelakaan yang terjadi harus memiliki rekomendasi tindakan perbaikan agar kecelakaan serupa tidak terulang kembali.", "ans": true, "exp": "BENAR. Investigasi kecelakaan bertujuan mencari akar masalah (root cause) dan mencegah pengulangan."}, {"q": "Pekerja yang hanya memerlukan waktu 5–10 menit untuk menyelesaikan pekerjaan di area kerja tidak perlu menggunakan APD.", "ans": false, "exp": "SALAH. Sekalipun pekerjaan hanya berlangsung 1 menit, APD wajib tetap harus dipakai lengkap tanpa pengecualian."}, {"q": "Tindakan pembetulan dan pencegahan yang mendasar merupakan salah satu manfaat utama dari pelaksanaan inspeksi keselamatan.", "ans": true, "exp": "BENAR. Inspeksi mendeteksi bahaya lebih dini sebelum berubah menjadi insiden."}, {"q": "Safety line berwarna kuning artinya area berbahaya di mana setiap orang yang melintas harus berhati-hati.", "ans": true, "exp": "BENAR. Garis kuning-hitam berarti hati-hati/waspada (caution), sedangkan garis merah-putih berarti dilarang masuk (danger)."}, {"q": "Mangkir kerja selama 2 hari dapat langsung dikenakan sanksi Surat Peringatan III (SP 3).", "ans": false, "exp": "SALAH. Mangkir kerja 2 hari dikenakan sanksi Surat Peringatan I (SP 1), bukan SP 3."}, {"q": "Karyawan tidak dibenarkan mengoperasikan unit/alat berat perusahaan tanpa memiliki SIMPER yang masih berlaku.", "ans": true, "exp": "BENAR. Mengoperasikan unit tanpa SIMPER merupakan pelanggaran berat K3."}, {"q": "Mangkir 1 hari hanya dapat dikenakan sanksi surat teguran dan tidak boleh dipotong upah.", "ans": false, "exp": "SALAH. Sesuai ketentuan perusahaan (prinsip no work no pay & disiplin), mangkir 1 hari tetap tercatat pelanggaran absensi."}, {"q": "Masa berlaku Surat Peringatan I, Surat Peringatan II, dan Surat Peringatan III masing-masing adalah 6 bulan.", "ans": true, "exp": "BENAR. Sesuai UU Ketenagakerjaan dan Peraturan Perusahaan, masa berlaku setiap tingkat SP adalah 6 bulan."}, {"q": "[MG Paket A] Perlindungan keselamatan gas yang digunakan oleh berbagai divisi harus dikelola oleh personel khusus (penuh waktu atau paruh waktu) serta memiliki catatan inspeksi rutin.", "ans": true, "exp": "BENAR. Pengelolaan sistem gas wajib memiliki penanggung jawab khusus dan logbook inspeksi yang terdokumentasi."}, {"q": "[MG Paket A] Respirator (SCBA) yang dipersiapkan siaga di pos harus diperiksa tekanan dan kelayakannya setiap hari untuk memastikan penggunaan yang aman.", "ans": true, "exp": "BENAR. Pemeriksaan tekanan silinder dan kelayakan masker SCBA di pos wajib dilakukan setiap hari (daily check)."}, {"q": "[MG Paket A] Tegangan lampu penerangan saat bekerja di dalam peralatan gas adalah 220 V.", "ans": false, "exp": "SALAH. Tegangan lampu penerangan di dalam peralatan gas tidak boleh melebihi 12 V (atau maksimal 36 V untuk area luar lembap; di dalam peralatan logam wajib 12 V)."}, {"q": "[MG Paket A] Setelah mengirimkan gas (gas-in), pos produksi wajib menempatkan personel khusus untuk melakukan inspeksi kebocoran secara komprehensif pada semua sambungan dan perangkat isolasi.", "ans": true, "exp": "BENAR. Saat komisioning atau pengiriman ulang gas, seluruh sambungan flensa, katup, dan water seal wajib diperiksa kebocorannya."}, {"q": "[MG Paket A] Jika personel perlu masuk ke fasilitas peralatan gas, dapat dilakukan penggantian oksigen murni hingga kadar 20,9% agar boleh langsung masuk.", "ans": false, "exp": "SALAH. Dilarang keras menyuntikkan oksigen murni (O2) ke dalam peralatan gas untuk ventilasi karena memicu risiko kebakaran/ledakan hebat! Ventilasi harus menggunakan udara bersih (blower)."}, {"q": "[MG Paket A] Dengan persetujuan departemen terkait, dimungkinkan untuk membangun rumah tinggal atau ruang kerja sementara di dekat fasilitas gas.", "ans": false, "exp": "SALAH. Dilarang keras mendirikan bangunan tempat tinggal, ruang istirahat, atau kantor di sekitar fasilitas gas sekalipun dengan izin internal."}, {"q": "[MG Paket A] Penyebab utama kebocoran gas adalah katup tidak tertutup rapat, pipa retak, paking/penutup tidak rapat, serta level air pada water seal kurang.", "ans": true, "exp": "BENAR. Keempat faktor tersebut merupakan penyebab paling umum kebocoran gas di jaringan perpipaan pabrik."}, {"q": "[MG Paket A] Saat memakai respirator untuk masuk ke area kebocoran gas dan menemukan masalah pada alat ukur/meteran gas, Anda harus segera melepas masker untuk memeriksanya lebih dekat.", "ans": false, "exp": "SALAH. Dilarang keras melepas masker respirator saat berada di zona kebocoran gas! Jika ada kendala alat, segera mundur keluar ke area aman terlebih dahulu."}, {"q": "[MG Paket A] Pipa pengambilan sampel (sampling pipe) perlu dipasang di depan katup kontrol pipa pelepasan gas untuk mempermudah pengambilan sampel.", "ans": true, "exp": "BENAR. Titik sampling dipasang di sisi hulu (depan) katup kontrol pelepasan untuk menguji kualitas/kadar gas sebelum dan selama purging."}, {"q": "[MG Paket A] Di bawah jalur pipa gas diperbolehkan beristirahat asalkan tidak merokok.", "ans": false, "exp": "SALAH. Dilarang duduk, beristirahat, atau berteduh di bawah pipa gas karena risiko kebocoran gas dari drainer/flensa di atasnya."}, {"q": "[MG Paket A] Jarak tabung oksigen (O2) dengan tabung asetilen (C2H2) saat penyimpanan maupun pekerjaan pengelasan minimal adalah 5 meter.", "ans": true, "exp": "BENAR. Jarak minimal antara tabung oksigen dan asetilen adalah 5 meter (dan minimal 10 meter dari titik api terbuka)."}, {"q": "[MG Paket A] Fondasi drainer gas umumnya harus berada 100–200 mm di atas permukaan tanah.", "ans": true, "exp": "BENAR. Tinggi fondasi drainer dibuat 100–200 mm di atas permukaan tanah untuk mencegah korosi akibat genangan air permukaan."}, {"q": "[MG Paket A] Drainer harus dilengkapi dengan lubang luapan (overflow), dan corong pembuangan harus dipasang di bawah lubang luapan untuk menghubungkan pipa drainase.", "ans": true, "exp": "BENAR. Sistem overflow terbuka dengan corong mencegah tekanan balik dan mempermudah pemantauan aliran kondensat secara visual."}, {"q": "[MG Paket A] Pekerjaan panas dalam jarak 40 meter dari fasilitas gas perlu mempersiapkan izin kerja panas (Hot Work Permit).", "ans": true, "exp": "BENAR. Pekerjaan panas dalam radius dekat/40 m dari area berbahaya gas wajib dilengkapi izin kerja panas sesuai klasifikasinya."}, {"q": "[MG Paket A] Ketika pipa gas diletakkan tanpa kemiringan (datar), drainer harus dipasang pada jarak setiap 100 m hingga 150 m, umumnya di sisi hulu kompensator dan katup.", "ans": true, "exp": "BENAR. Pada pipa datar (0°), jarak pemasangan drainer lebih rapat (100–150 m) di sisi hulu katup/kompensator; sedangkan jika pipa memiliki kemiringan, jaraknya 200–250 m di titik terendah."}, {"q": "[MG Paket A] Katup gerbang (gate valve) pada drainer gas harus dibuka dan ditutup secara berkala (minimal sebulan sekali) agar tidak macet.", "ans": true, "exp": "BENAR. Katup drainer wajib dioperasikan (buka-tutup/pelumasan) minimal sebulan sekali untuk mencegah macet akibat kerak/tar."}, {"q": "[MG Paket A] Drainer boleh digunakan sebagai titik pengikat beban (anchoring) atau dipasang menggantung di udara tanpa penyangga.", "ans": false, "exp": "SALAH. Drainer harus bertumpu kokoh pada fondasi dan dilarang dijadikan titik ikat atau digantung di udara."}, {"q": "[MG Paket A] Ketika pipa gas diletakkan dengan kemiringan, drainer harus dipasang setiap 200 m hingga 250 m dan ditempatkan pada titik terendah.", "ans": true, "exp": "BENAR. Dengan adanya kemiringan pipa, kondensat terkumpul di titik terendah sehingga jarak antar-drainer adalah 200–250 m."}, {"q": "[MG Paket A] Drainer tidak boleh dihubungkan langsung secara vertikal ke pipa utama gas (harus melalui pipa cabang/leher miring atau sambungan yang mencegah penyumbatan langsung).", "ans": true, "exp": "BENAR. Sambungan drainer harus dirancang agar kotoran/lumpur tidak menyumbat langsung dan memudahkan pembersihan katup isolasi."}, {"q": "[MG Paket B] Peralatan gas, jaringan pipa, perangkat keselamatan tambahan, selokan drainase, lubang/kolam tersembunyi, dan area rawan kebocoran gas harus dilengkapi tanda peringatan keselamatan yang jelas.", "ans": true, "exp": "BENAR. Seluruh titik akumulasi gas seperti selokan, pit, dan drainer wajib diberi rambu peringatan bahaya gas beracun/meledak."}, {"q": "[MG Paket B] Drainer water seal harus digunakan untuk pipa gas dengan tekanan operasi lebih dari 50 kPa.", "ans": false, "exp": "SALAH. Water seal memiliki batas tinggi kolom air; untuk tekanan gas sangat tinggi (> 50 kPa), water seal biasa berisiko jebol (blow-through) sehingga digunakan drainer bertekanan tinggi/tipe khusus."}, {"q": "[MG Paket B] Drainer water seal vertikal digunakan pada jaringan pipa dan peralatan gas yang letaknya lebih tinggi, sedangkan drainer water seal horizontal digunakan untuk jaringan pipa yang letaknya lebih rendah.", "ans": true, "exp": "BENAR. Pemasangan tipe vertikal maupun horizontal disesuaikan dengan elevasi ruang bebas di bawah jaringan pipa gas."}, {"q": "[MG Paket B] Setiap drainer gas harus dipasang secara terpisah untuk masing-masing pipa gas dan tidak boleh digabung/berbagi antar pipa gas berbeda tekanan.", "ans": true, "exp": "BENAR. Drainer dilarang digabung antar-pipa karena perbedaan tekanan dapat menyebabkan gas dari pipa bertekanan tinggi mengalir balik ke pipa bertekanan rendah."}];
+    const FLASHCARD_DATA = [{"q": "[MG Paket A - Esai 1] Sebutkan 3 macam pelepasan gas (bleeding/venting) pada sistem gas batubara!", "a": "1. Pelepasan gas untuk kegiatan blowing / purging (saat start-up atau shutdown/maintenance).\n2. Pelepasan gas berlebihan / surplus (over-pressure relief saat produksi gas melebihi pemakaian).\n3. Pelepasan gas setelah/saat terjadi insiden darurat (emergency venting)."}, {"q": "[MG Paket A - Esai 2] Apa saja gejala keracunan gas tingkat menengah (sedang)?", "a": "• Seluruh tubuh terasa sangat lemah / lemas.\n• Kesadaran awal masih ada tetapi korban sudah kehilangan kemampuan untuk menolong/menyelamatkan diri sendiri.\n• Kesadaran melemah, mengantuk berat, inkontinensia (hilang kontrol buang air), hingga pingsan singkat (segera pulih jika cepat dievakuasi ke udara segar)."}, {"q": "[MG Paket A - Esai 3] Apa itu respirator udara bertekanan positif (SCBA) dan berapa lama waktu penggunaannya?", "a": "• Pengertian: Alat bantu pernapasan mandiri (Self-Contained Breathing Apparatus) yang menyuplai udara bersih bertekanan dari tabung silinder ke masker wajah dengan tekanan positif (lebih tinggi dari tekanan udara luar) sehingga gas beracun tidak bisa masuk melalui celah masker.\n• Lama penggunaan: Sekitar 30–45 menit (untuk silinder standar 6,8 L bertekanan 30 MPa)."}, {"q": "[MG Paket A - Esai 4] Apa yang dimaksud dengan drainer gas (water-sealed gas drainer)?", "a": "Perangkat keselamatan pada jaringan pipa gas yang berfungsi membuang air kondensat, tar, dan kotoran cair dari dalam pipa gas secara otomatis dengan memanfaatkan tinggi kolom segel air (water seal) sebagai penahan tekanan agar gas batubara tidak ikut keluar ke atmosfer."}, {"q": "[MG Paket A - Esai 5] Sebutkan tingkat surat izin pekerjaan panas (Hot Work Permit) area gas beserta masa berlaku/hari kerjanya!", "a": "1. Tingkat Khusus (Special Hot Work): Pekerjaan panas langsung pada peralatan/pipa gas aktif atau zona paling berbahaya — masa berlaku maksimal 8 jam (1 shift).\n2. Tingkat I (First-Class Hot Work): Pekerjaan panas di dekat area/fasilitas gas yang berisiko tinggi — masa berlaku maksimal 8 jam (atau 1 hari kerja).\n3. Tingkat II (Second-Class Hot Work): Pekerjaan panas di luar zona Tingkat I dalam kawasan pabrik — masa berlaku maksimal 3–5 hari."}, {"q": "[MG Paket B - Esai 1] Apa yang dimaksud dengan ruang terbatas (Confined Space)?", "a": "Ruangan tertutup atau sebagian tertutup yang cukup besar bagi pekerja untuk masuk melakukan pekerjaan, memiliki akses keluar-masuk yang terbatas/sempit, tidak dirancang untuk dihuni secara terus-menerus, serta berpotensi mengandung atmosfer berbahaya (kekurangan O2, gas beracun CO, atau gas mudah meledak)."}, {"q": "[MG Paket B - Esai 2] Sebutkan tim penanganan darurat yang dibentuk saat terjadi kecelakaan gas (minimal 5 tim)!", "a": "1. Tim Komando / Pengarah Darurat (Emergency Command Team).\n2. Tim Penyelamat & Evakuasi Korban (Rescue Team - wajib ber-SCBA).\n3. Tim Pemadam Kebakaran & Penanganan Kebocoran (Fire & Leak Control Team).\n4. Tim Medis / P3K (Medical First Aid Team).\n5. Tim Keamanan & Sterilisasi Area (Security & Traffic Control Team).\n6. Tim Logistik & Komunikasi."}, {"q": "[MG Paket B - Esai 3] Sebutkan gejala keracunan gas tingkat ringan!", "a": "• Sakit kepala berdenyut dan pusing.\n• Mual dan muntah.\n• Telinga berdenging, pandangan kabur, dan badan terasa lemas.\n• Korban masih dalam kondisi sadar penuh dan masih mampu menyelamatkan diri sendiri keluar dari area gas."}, {"q": "[MG Paket B - Esai 4] Sebutkan respon tubuh manusia pada peningkatan konsentrasi CO beserta reaksinya!", "a": "• 24 ppm (30 mg/m3): Batas aman kerja 8 jam.\n• 40 ppm (50 mg/m3): Maksimal kerja 60 menit.\n• 80 ppm (100 mg/m3): Maksimal kerja 30 menit.\n• 160 ppm (200 mg/m3): Maksimal kerja 15–20 menit; mulai timbul sakit kepala ringan.\n• 400–800 ppm: Sakit kepala hebat, mual, pusing dalam 45 menit; pingsan dalam 2 jam.\n• 1600–3200 ppm: Pusing dan muntah dalam 5–20 menit; fatal dalam 30–60 menit.\n• ≥ 5000 ppm: Kehilangan kesadaran instan dan kematian cepat dalam hitungan menit."}, {"q": "[MG Paket B - Esai 5] Sebutkan 3 bahaya utama gas batubara!", "a": "1. Mudah Meracuni (Toxic): Mengandung CO yang mengikat hemoglobin darah dan menyebabkan hipoksia hingga kematian.\n2. Mudah Terbakar (Flammable): Mengandung gas mampu bakar seperti CO, H2, dan CH4.\n3. Mudah Meledak (Explosive): Bila tercampur udara dalam rasio batas ledak di ruang tertutup dan bertemu sumber api/panas."}];
+
+    let correctionMode = 'exam';
+    let isMGFormat = false;
+    let quizList = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let essayScores = [];
+    let checkedStatus = [];
+    let flagged = [];
+    let timerInterval = null;
+    let secondsLeft = 0;
+    let fcIndex = 0;
+
+    function initHome() {
+      const totalObj = SINGLE_DATA.length + MULTI_DATA.length + TF_DATA.length;
+      document.getElementById('lblSingle').textContent = SINGLE_DATA.length;
+      document.getElementById('lblMulti').textContent = MULTI_DATA.length;
+      document.getElementById('lblTF').textContent = TF_DATA.length;
+      document.getElementById('lblFC').textContent = FLASHCARD_DATA.length;
+
+      document.getElementById('statsBar').innerHTML = `
+        <div class="stat-box"><div class="stat-val">${totalObj + FLASHCARD_DATA.length}</div><div class="stat-lbl">Total Soal Unik</div></div>
+        <div class="stat-box"><div class="stat-val">${SINGLE_DATA.length}</div><div class="stat-lbl">Pilihan Tunggal</div></div>
+        <div class="stat-box"><div class="stat-val">${TF_DATA.length}</div><div class="stat-lbl">Benar / Salah</div></div>
+        <div class="stat-box"><div class="stat-val">${MULTI_DATA.length}</div><div class="stat-lbl">Multi-Jawaban</div></div>
+        <div class="stat-box"><div class="stat-val">${FLASHCARD_DATA.length}</div><div class="stat-lbl">Esai MG (Bag. C)</div></div>
+      `;
+    }
+
+    function setMode(m) {
+      correctionMode = m;
+      document.getElementById('modeInstant').classList.toggle('active', m === 'instant');
+      document.getElementById('modeExam').classList.toggle('active', m === 'exam');
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function hideAllViews() {
+      ['viewHome', 'viewQuiz', 'viewResult', 'viewFlashcards', 'viewBrowser'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('btnHome').classList.remove('hidden');
+      clearInterval(timerInterval);
+    }
+
+    function goHome() {
+      hideAllViews();
+      document.getElementById('viewHome').classList.remove('hidden');
+      document.getElementById('btnHome').classList.add('hidden');
+    }
+
+    function pickWithPriority(arr, priorityFilter, count) {
+      const prio = shuffle(arr.filter(priorityFilter));
+      const rest = shuffle(arr.filter(x => !priorityFilter(x)));
+      return [...prio, ...rest].slice(0, count);
+    }
+
+    function startMGExam(preset) {
+      hideAllViews();
+      isMGFormat = true;
+      let secA = [], secB = [], secC = [];
+      let title = '';
+
+      if (preset === 'mg_paket_a') {
+        title = 'SOAL UJIAN PENGETAHUAN GAS DEPARTEMEN MG (PAKET A)';
+        secA = pickWithPriority(SINGLE_DATA, x => x.q.includes('[MG Paket A]') || /80 mm|tiga faktor|pengelasan|penyelamat|ringan|24 ppm|fasilitas gas|keracunan gas parah|tungku|karbon monoksida|respirator|berat|sedang|SCBA/i.test(x.q), 15);
+        secB = pickWithPriority(TF_DATA, x => x.q.includes('[MG Paket A]'), 25);
+        secC = FLASHCARD_DATA.filter(x => x.q.includes('[MG Paket A')).slice(0, 5);
+      } else if (preset === 'mg_paket_b') {
+        title = 'SOAL UJIAN PENGETAHUAN GAS DEPARTEMEN MG (PAKET B)';
+        secA = pickWithPriority(SINGLE_DATA, x => x.q.includes('[MG Paket B]') || /detektor gas|kebakaran gas|memasuki area gas|pengelasan|tegangan|penyelamat|SCBA|respirator|tungku|karbon monoksida|jenis-jenis gas|jarak aman|lulus ujian|5000 ppm|fasilitas gas/i.test(x.q), 15);
+        secB = pickWithPriority(TF_DATA, x => x.q.includes('[MG Paket B]') || x.q.includes('[MG Paket A]'), 25);
+        secC = FLASHCARD_DATA.filter(x => x.q.includes('[MG Paket B')).slice(0, 5);
+      } else {
+        title = 'SIMULASI UJIAN DEPARTEMEN MG (ACAK • 100 POIN)';
+        secA = shuffle(SINGLE_DATA).slice(0, 15);
+        secB = shuffle(TF_DATA).slice(0, 25);
+        secC = shuffle(FLASHCARD_DATA).slice(0, 5);
+      }
+
+      const listA = secA.map((x, idx) => ({
+        ...x,
+        type: 'single',
+        section: 'A',
+        secNum: idx + 1,
+        points: 2
+      }));
+
+      const listB = secB.map((x, idx) => ({
+        q: x.q,
+        options: ['BENAR (√)', 'SALAH (X)'],
+        ans: x.ans ? 0 : 1,
+        exp: x.exp,
+        type: 'tf',
+        section: 'B',
+        secNum: idx + 1,
+        points: 2
+      }));
+
+      const listC = secC.map((x, idx) => ({
+        q: x.q,
+        ansText: x.a,
+        exp: x.a,
+        type: 'essay',
+        section: 'C',
+        secNum: idx + 1,
+        points: 4
+      }));
+
+      quizList = [...listA, ...listB, ...listC];
+      setupQuizSession(title, true, 60 * 60);
+    }
+
+    function startCategoryQuiz(category, customList = null) {
+      hideAllViews();
+      isMGFormat = false;
+      let title = '';
+
+      if (customList) {
+        quizList = customList;
+        title = 'Ulangi Soal yang Salah';
+      } else if (category === 'single') {
+        quizList = shuffle(SINGLE_DATA).map((x, i) => ({ ...x, type: 'single', section: 'A', secNum: i + 1, points: 2 }));
+        title = `Latihan Pilihan Tunggal (${quizList.length} Soal)`;
+      } else if (category === 'multi') {
+        quizList = shuffle(MULTI_DATA).map((x, i) => ({ ...x, type: 'multi', section: 'M', secNum: i + 1, points: 2 }));
+        title = `Latihan Multi-Jawaban (${quizList.length} Soal)`;
+      } else if (category === 'tf') {
+        quizList = shuffle(TF_DATA).map((x, i) => ({
+          q: x.q,
+          options: ['BENAR (√)', 'SALAH (X)'],
+          ans: x.ans ? 0 : 1,
+          exp: x.exp,
+          type: 'tf',
+          section: 'B',
+          secNum: i + 1,
+          points: 2
+        }));
+        title = `Latihan Benar / Salah (${quizList.length} Soal)`;
+      }
+
+      setupQuizSession(title, false, 0);
+    }
+
+    function setupQuizSession(title, useTimer, durationSec) {
+      currentIndex = 0;
+      userAnswers = quizList.map(q => q.type === 'multi' ? [] : (q.type === 'essay' ? '' : null));
+      essayScores = quizList.map(() => null);
+      checkedStatus = quizList.map(() => false);
+      flagged = quizList.map(() => false);
+
+      document.getElementById('quizTitle').textContent = title;
+      document.getElementById('mgSheetHeader').classList.toggle('hidden', !isMGFormat);
+      document.getElementById('secTabs').classList.toggle('hidden', !isMGFormat);
+
+      const timerBadge = document.getElementById('timerBadge');
+      if (useTimer) {
+        secondsLeft = durationSec;
+        timerBadge.classList.remove('hidden');
+        updateTimerText();
+        timerInterval = setInterval(() => {
+          secondsLeft--;
+          updateTimerText();
+          if (secondsLeft <= 0) {
+            clearInterval(timerInterval);
+            finishQuiz();
+          }
+        }, 1000);
+      } else {
+        timerBadge.classList.add('hidden');
+      }
+
+      document.getElementById('viewQuiz').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function updateTimerText() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('timerBadge').textContent = `Sisa Waktu: ${m}:${s}`;
+    }
+
+    function jumpToSection(sec) {
+      const idx = quizList.findIndex(q => q.section === sec);
+      if (idx !== -1) {
+        currentIndex = idx;
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      const item = quizList[currentIndex];
+      const total = quizList.length;
+
+      if (isMGFormat) {
+        const secNames = { A: 'Bagian A (Pilihan Ganda)', B: 'Bagian B (Benar / Salah)', C: 'Bagian C (Soal Isian)' };
+        document.getElementById('quizSub').textContent = `${secNames[item.section]} • Nomor ${item.secNum} (Soal ke-${currentIndex + 1} dari ${total})`;
+        ['A', 'B', 'C'].forEach(s => {
+          document.getElementById('tabSec' + s).classList.toggle('active', item.section === s);
+        });
+      } else {
+        document.getElementById('quizSub').textContent = `Soal ${currentIndex + 1} dari ${total}`;
+      }
+
+      document.getElementById('progressFill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      const badge = document.getElementById('qTypeBadge');
+      const ptBadge = document.getElementById('qPointBadge');
+      const hint = document.getElementById('qHint');
+      ptBadge.textContent = `Bobot: ${item.points} Poin`;
+
+      if (item.type === 'single') {
+        badge.textContent = isMGFormat ? 'A. PILIHAN GANDA' : 'PILIHAN TUNGGAL';
+        hint.textContent = 'Pilih satu jawaban paling tepat';
+      } else if (item.type === 'multi') {
+        badge.textContent = 'MULTI-JAWABAN';
+        hint.textContent = 'Pilih semua jawaban yang benar (bisa lebih dari satu)';
+      } else if (item.type === 'tf') {
+        badge.textContent = isMGFormat ? 'B. BENAR / SALAH' : 'BENAR / SALAH';
+        hint.textContent = 'Beri tanda Benar atau Salah pada pernyataan berikut';
+      } else {
+        badge.textContent = 'C. SOAL ISIAN / ESAI';
+        hint.textContent = 'Tuliskan poin-poin jawaban dengan jelas';
+      }
+
+      const prefixNum = isMGFormat ? `${item.section}-${item.secNum}.` : `${currentIndex + 1}.`;
+      document.getElementById('qText').textContent = `${prefixNum} ${item.q}`;
+
+      const btnFlag = document.getElementById('btnFlag');
+      btnFlag.style.borderColor = flagged[currentIndex] ? 'var(--warn)' : 'var(--border)';
+      btnFlag.style.color = flagged[currentIndex] ? 'var(--warn)' : 'var(--text)';
+
+      const container = document.getElementById('optionsContainer');
+      const essayContainer = document.getElementById('essayContainer');
+      const multiWrap = document.getElementById('multiSubmitWrap');
+      const expBox = document.getElementById('expBox');
+
+      container.innerHTML = '';
+      multiWrap.classList.add('hidden');
+      expBox.classList.add('hidden');
+
+      if (item.type === 'essay') {
+        container.classList.add('hidden');
+        essayContainer.classList.remove('hidden');
+        document.getElementById('essayInput').value = userAnswers[currentIndex] || '';
+
+        const btnRev = document.getElementById('btnRevealEssay');
+        if (correctionMode === 'instant') {
+          btnRev.classList.remove('hidden');
+          if (checkedStatus[currentIndex]) {
+            expBox.classList.remove('hidden');
+            expBox.innerHTML = `<strong>Kunci Jawaban Resmi (4 Poin):</strong>
+${item.ansText}`;
+          }
+        } else {
+          btnRev.classList.add('hidden');
+        }
+      } else {
+        essayContainer.classList.add('hidden');
+        container.classList.remove('hidden');
+        const keys = ['A', 'B', 'C', 'D', 'E', 'F'];
+        const isLocked = correctionMode === 'instant' && checkedStatus[currentIndex];
+
+        item.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn';
+          if (isLocked) btn.classList.add('locked');
+
+          const ans = userAnswers[currentIndex];
+          const isSelected = item.type === 'multi' ? ans.includes(idx) : ans === idx;
+          if (isSelected) btn.classList.add('selected');
+
+          if (isLocked) {
+            const isCorrectOpt = item.type === 'multi' ? item.ans.includes(idx) : item.ans === idx;
+            if (isCorrectOpt) btn.classList.add('correct');
+            else if (isSelected && !isCorrectOpt) btn.classList.add('wrong');
+          }
+
+          btn.innerHTML = `<span class="opt-key">${keys[idx]}</span><span>${optText}</span>`;
+          btn.onclick = () => handleSelect(idx);
+          container.appendChild(btn);
+        });
+
+        if (item.type === 'multi' && correctionMode === 'instant' && !checkedStatus[currentIndex]) {
+          multiWrap.classList.remove('hidden');
+        }
+
+        if (isLocked) {
+          expBox.classList.remove('hidden');
+          expBox.innerHTML = `<strong>Pembahasan:</strong> ${item.exp}`;
+        }
+      }
+
+      renderNumGrid();
+    }
+
+    function handleSelect(idx) {
+      const item = quizList[currentIndex];
+      if (correctionMode === 'instant' && checkedStatus[currentIndex]) return;
+
+      if (item.type === 'multi') {
+        const arr = userAnswers[currentIndex];
+        const pos = arr.indexOf(idx);
+        if (pos === -1) arr.push(idx);
+        else arr.splice(pos, 1);
+        arr.sort((a, b) => a - b);
+      } else {
+        userAnswers[currentIndex] = idx;
+        if (correctionMode === 'instant') {
+          checkedStatus[currentIndex] = true;
+        }
+      }
+      renderQuestion();
+    }
+
+    function handleEssayInput(val) {
+      userAnswers[currentIndex] = val;
+      renderNumGrid();
+    }
+
+    function revealEssayInstant() {
+      checkedStatus[currentIndex] = true;
+      renderQuestion();
+    }
+
+    function confirmMultiAnswer() {
+      if (userAnswers[currentIndex].length === 0) {
+        alert('Pilih minimal satu opsi jawaban terlebih dahulu.');
+        return;
+      }
+      checkedStatus[currentIndex] = true;
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      flagged[currentIndex] = !flagged[currentIndex];
+      renderQuestion();
+    }
+
+    function prevQ() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQ() {
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function renderNumGrid() {
+      const grid = document.getElementById('numGrid');
+      grid.innerHTML = '';
+      quizList.forEach((q, idx) => {
+        const pill = document.createElement('button');
+        pill.className = 'num-pill';
+        pill.textContent = isMGFormat ? `${q.section}${q.secNum}` : (idx + 1);
+        if (idx === currentIndex) pill.classList.add('current');
+        if (flagged[idx]) pill.classList.add('flagged');
+
+        const ans = userAnswers[idx];
+        const hasAns = q.type === 'multi'
+          ? ans.length > 0
+          : (q.type === 'essay' ? (ans && ans.trim().length > 0) : ans !== null);
+        if (hasAns) pill.classList.add('answered');
+
+        if (correctionMode === 'instant' && checkedStatus[idx] && q.type !== 'essay') {
+          pill.classList.add(isQuestionCorrect(q, ans) ? 'res-ok' : 'res-bad');
+        }
+
+        pill.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(pill);
+      });
+    }
+
+    function isQuestionCorrect(q, ans) {
+      if (q.type === 'multi') {
+        if (!Array.isArray(ans) || ans.length !== q.ans.length) return false;
+        return q.ans.every((v, i) => v === ans[i]);
+      }
+      if (q.type === 'essay') return false;
+      return ans === q.ans;
+    }
+
+    function autoEstimateEssayScore(q, userText) {
+      if (!userText || userText.trim().length < 5) return 0;
+      const keywords = q.ansText.toLowerCase().match(/[a-z0-9]{4,}/g) || [];
+      const uniqKw = [...new Set(keywords)].filter(w => !['yang', 'dan', 'atau', 'untuk', 'pada', 'dari', 'dengan', 'adalah', 'dalam', 'saat', 'tidak', 'dapat', 'akan', 'sebagai', 'seperti'].includes(w));
+      if (uniqKw.length === 0) return 2;
+      const uLow = userText.toLowerCase();
+      let hits = 0;
+      uniqKw.forEach(w => { if (uLow.includes(w)) hits++; });
+      const ratio = hits / Math.min(uniqKw.length, 8);
+      if (ratio >= 0.65) return 4;
+      if (ratio >= 0.4) return 3;
+      if (ratio >= 0.2) return 2;
+      return 1;
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      hideAllViews();
+      document.getElementById('viewResult').classList.remove('hidden');
+
+      // Initialize estimated scores for essay questions
+      quizList.forEach((q, i) => {
+        if (q.type === 'essay' && essayScores[i] === null) {
+          essayScores[i] = autoEstimateEssayScore(q, userAnswers[i]);
+        }
+      });
+
+      recalculateTotalScore();
+      renderReview('all');
+    }
+
+    function setEssayScore(idx, pts) {
+      essayScores[idx] = pts;
+      recalculateTotalScore();
+      // Update active pill styling without resetting filter scroll
+      const container = document.getElementById(`gradePills_${idx}`);
+      if (container) {
+        [...container.children].forEach((btn, p) => {
+          btn.classList.toggle('active', p === pts);
+        });
+      }
+    }
+
+    function recalculateTotalScore() {
+      let ptsA = 0, ptsB = 0, ptsC = 0, ptsM = 0;
+      let maxA = 0, maxB = 0, maxC = 0, maxM = 0;
+      let wrongObjCount = 0;
+
+      quizList.forEach((q, i) => {
+        if (q.type === 'essay') {
+          maxC += q.points;
+          ptsC += (essayScores[i] || 0);
+        } else {
+          const ok = isQuestionCorrect(q, userAnswers[i]);
+          if (!ok) wrongObjCount++;
+          if (q.section === 'A') { maxA += q.points; if (ok) ptsA += q.points; }
+          else if (q.section === 'B') { maxB += q.points; if (ok) ptsB += q.points; }
+          else { maxM += q.points; if (ok) ptsM += q.points; }
+        }
+      });
+
+      const totalEarned = ptsA + ptsB + ptsC + ptsM;
+      const totalMax = maxA + maxB + maxC + maxM;
+      const pct = totalMax > 0 ? Math.round((totalEarned / totalMax) * 100) : 0;
+      const passed = pct >= 80;
+
+      if (isMGFormat) {
+        const nama = document.getElementById('inpNama').value || '-';
+        const nik = document.getElementById('inpNik').value || '-';
+        const dept = document.getElementById('inpDept').value || '-';
+        document.getElementById('resCandidateInfo').textContent = `Peserta: ${nama} | ID: ${nik} | Dept: ${dept}`;
+        document.getElementById('resScore').textContent = `${totalEarned} / ${totalMax} Poin`;
+        document.getElementById('resDetail').textContent = `Skor Akhir: ${pct}% (Batas Kelulusan Standar: ≥ 80 Poin) • Sesuaikan poin Bagian C di bawah jika perlu.`;
+
+        const sb = document.getElementById('scoreBreakdown');
+        sb.classList.remove('hidden');
+        sb.innerHTML = `
+          <div class="sb-card"><div class="sb-title">BAGIAN A (Pilihan Ganda)</div><div class="sb-val" style="color:var(--accent);">${ptsA} / ${maxA} Poin</div></div>
+          <div class="sb-card"><div class="sb-title">BAGIAN B (Benar / Salah)</div><div class="sb-val" style="color:var(--accent);">${ptsB} / ${maxB} Poin</div></div>
+          <div class="sb-card"><div class="sb-title">BAGIAN C (Soal Isian)</div><div class="sb-val" style="color:var(--primary);">${ptsC} / ${maxC} Poin</div></div>
+        `;
+      } else {
+        document.getElementById('resCandidateInfo').textContent = '';
+        document.getElementById('scoreBreakdown').classList.add('hidden');
+        document.getElementById('resScore').textContent = `${pct}%`;
+        document.getElementById('resDetail').textContent = `Benar ${quizList.length - wrongObjCount} dari ${quizList.length} soal (${wrongObjCount} salah)`;
+      }
+
+      const badge = document.getElementById('resStatusBadge');
+      badge.textContent = passed ? 'LULUS SERTIFIKASI (≥ 80)' : 'BELUM LULUS (< 80)';
+      badge.style.background = passed ? 'var(--success-bg)' : 'var(--danger-bg)';
+      badge.style.color = passed ? 'var(--success)' : 'var(--danger)';
+      document.getElementById('resScore').style.color = passed ? 'var(--success)' : 'var(--danger)';
+
+      const btnRetry = document.getElementById('btnRetryWrong');
+      if (wrongObjCount > 0) btnRetry.classList.remove('hidden');
+      else btnRetry.classList.add('hidden');
+    }
+
+    function retryWrong() {
+      const wrongList = quizList.filter((q, i) => q.type !== 'essay' && !isQuestionCorrect(q, userAnswers[i]));
+      if (wrongList.length > 0) startCategoryQuiz('custom', shuffle(wrongList));
+    }
+
+    function renderReview(filter) {
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+      const keys = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      quizList.forEach((q, i) => {
+        if (q.type === 'essay') {
+          if (filter === 'wrong') return;
+          const ansTextUser = (userAnswers[i] && userAnswers[i].trim()) ? userAnswers[i] : '(Tidak diisi)';
+          const curPts = essayScores[i] || 0;
+          const div = document.createElement('div');
+          div.className = 'review-item';
+          div.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px;">
+              <strong style="font-size:0.92rem; color:var(--primary);">[Bagian C - No. ${q.secNum}] ${q.q}</strong>
+              <span style="font-size:0.75rem; font-weight:700; color:var(--primary);">Maks 4 Poin</span>
+            </div>
+            <div style="font-size:0.84rem; color:#e2e8f0; background:var(--bg); padding:10px; border-radius:8px; margin-bottom:6px; white-space:pre-line;"><strong>Jawaban Anda:</strong>
+${ansTextUser}</div>
+            <div style="font-size:0.84rem; color:var(--success); background:var(--success-bg); padding:10px; border-radius:8px; white-space:pre-line;"><strong>Kunci Jawaban Resmi:</strong>
+${q.ansText}</div>
+            <div class="grade-pills" id="gradePills_${i}">
+              <span style="font-size:0.78rem; color:var(--muted);">Koreksi Poin Isian Anda:</span>
+              ${[0,1,2,3,4].map(p => `<button class="grade-pill ${curPts === p ? 'active' : ''}" onclick="setEssayScore(${i}, ${p})">${p} Poin</button>`).join('')}
+            </div>
+          `;
+          list.appendChild(div);
+          return;
+        }
+
+        if (filter === 'essay') return;
+        const ok = isQuestionCorrect(q, userAnswers[i]);
+        if (filter === 'wrong' && ok) return;
+
+        const ans = userAnswers[i];
+        const userText = q.type === 'multi'
+          ? (ans.length ? ans.map(idx => `${keys[idx]}. ${q.options[idx]}`).join(' | ') : 'Tidak dijawab')
+          : (ans !== null ? `${keys[ans]}. ${q.options[ans]}` : 'Tidak dijawab');
+
+        const correctText = q.type === 'multi'
+          ? q.ans.map(idx => `${keys[idx]}. ${q.options[idx]}`).join(' | ')
+          : `${keys[q.ans]}. ${q.options[q.ans]}`;
+
+        const labelPrefix = isMGFormat ? `[Bagian ${q.section} - No. ${q.secNum}]` : `${i + 1}.`;
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:4px;">
+            <strong style="font-size:0.9rem;">${labelPrefix} ${q.q}</strong>
+            <span style="font-size:0.75rem; font-weight:700; color:${ok ? 'var(--success)' : 'var(--danger)'};">${ok ? `+${q.points} POIN (BENAR)` : '0 POIN (SALAH)'}</span>
+          </div>
+          <div style="font-size:0.83rem; color:${ok ? 'var(--success)' : 'var(--danger)'};">Jawaban Anda: ${userText}</div>
+          ${!ok ? `<div style="font-size:0.83rem; color:var(--success); margin-top:2px;">Kunci Jawaban: ${correctText}</div>` : ''}
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Pembahasan: ${q.exp}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // Flashcards
+    function openFlashcards() {
+      hideAllViews();
+      fcIndex = 0;
+      document.getElementById('viewFlashcards').classList.remove('hidden');
+      renderFC();
+    }
+
+    function renderFC() {
+      const fc = FLASHCARD_DATA[fcIndex];
+      document.getElementById('fcCounter').textContent = `Kartu ${fcIndex + 1} dari ${FLASHCARD_DATA.length}`;
+      document.getElementById('fcQuestion').textContent = fc.q;
+      const ansEl = document.getElementById('fcAnswer');
+      ansEl.textContent = fc.a;
+      ansEl.classList.add('hidden');
+    }
+
+    function toggleFC() {
+      document.getElementById('fcAnswer').classList.toggle('hidden');
+    }
+
+    function moveFC(dir) {
+      fcIndex = (fcIndex + dir + FLASHCARD_DATA.length) % FLASHCARD_DATA.length;
+      renderFC();
+    }
+
+    // Browser
+    function openBrowser() {
+      hideAllViews();
+      document.getElementById('viewBrowser').classList.remove('hidden');
+      document.getElementById('searchInput').value = '';
+      filterBrowser();
+    }
+
+    function filterBrowser() {
+      const kw = document.getElementById('searchInput').value.toLowerCase().trim();
+      const s = SINGLE_DATA.map(x => ({ ...x, type: 'single' }));
+      const m = MULTI_DATA.map(x => ({ ...x, type: 'multi' }));
+      const t = TF_DATA.map(x => ({ q: x.q, options: ['BENAR (√)', 'SALAH (X)'], ans: x.ans ? 0 : 1, exp: x.exp, type: 'tf' }));
+      const pool = [...s, ...t, ...m];
+      const keys = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+      const filtered = pool.filter(item =>
+        item.q.toLowerCase().includes(kw) ||
+        item.exp.toLowerCase().includes(kw) ||
+        item.options.some(o => o.toLowerCase().includes(kw))
+      );
+
+      document.getElementById('browserCount').textContent = `Menampilkan ${filtered.length} dari ${pool.length} soal objektif`;
+      const list = document.getElementById('browserList');
+      list.innerHTML = '';
+
+      filtered.forEach((q, idx) => {
+        const correctText = q.type === 'multi'
+          ? q.ans.map(i => `${keys[i]}. ${q.options[i]}`).join(' | ')
+          : `${keys[q.ans]}. ${q.options[q.ans]}`;
+
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div style="font-size:0.9rem; font-weight:700; color:#fff;">${idx + 1}. ${q.q}</div>
+          <div style="font-size:0.83rem; color:var(--success); margin-top:4px;">Kunci: ${correctText}</div>
+          <div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">${q.exp}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    initHome();
+  </script>
+</body>
+</html>
