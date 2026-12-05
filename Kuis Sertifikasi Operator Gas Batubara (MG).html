@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Ujian Sertifikasi Operator Gas Batubara (Departemen MG)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            industrial: {
+              950: '#090d16',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & subtle safety hazard stripe accent */
+    .hazard-stripe {
+      background: repeating-linear-gradient(
+        -45deg,
+        #f59e0b,
+        #f59e0b 10px,
+        #1e293b 10px,
+        #1e293b 20px
+      );
+    }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Custom subtle animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Top Industrial Safety Hazard Bar -->
+  <div class="h-1.5 w-full hazard-stripe"></div>
+
+  <!-- Navigation Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="confirmReturnHome()">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+          <i data-lucide="flame" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+              SERTIFIKASI OPERATOR GAS
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500 text-slate-950 uppercase tracking-wider">
+              Dept. MG • Level 1
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Simulasi & Bank Soal Keselamatan Gas Batubara (Checker Gas)</p>
+        </div>
+      </div>
+
+      <!-- Header Right Actions / Timer Badge -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="header-timer-box" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 font-mono text-sm font-bold text-amber-400">
+          <i data-lucide="timer" class="w-4 h-4 text-amber-400"></i>
+          <span id="header-timer-text">30:00</span>
+        </div>
+        <button id="btn-home-nav" onclick="confirmReturnHome()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition border border-slate-700">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Menu Utama</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: MENU UTAMA ==================== -->
+    <section id="view-home" class="animate-fade-in space-y-6">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-slate-700/80 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-10 -bottom-12 w-56 h-56 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+              <span>Standar K3 Gas Batubara • Passing Grade 80%</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Persiapan Ujian Checker Gas Level 1
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Latih pemahaman prosedur keselamatan gas batubara, ambang batas paparan CO, penggunaan SCBA, isolasi pipa (blind flange / goggle valve), hingga penanganan darurat kebakaran & keracunan gas.
+            </p>
+          </div>
+
+          <!-- Quick Stats Pill Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400 font-medium">Total Bank Soal</div>
+              <div class="text-xl font-extrabold text-white mt-0.5">35 Soal</div>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400 font-medium">Kartu Esai</div>
+              <div class="text-xl font-extrabold text-amber-400 mt-0.5">8 Topik</div>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400 font-medium">Batas Lulus</div>
+              <div class="text-xl font-extrabold text-emerald-400 mt-0.5">≥ 80%</div>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5">
+              <div class="text-xs text-slate-400 font-medium">Simulasi Ujian</div>
+              <div class="text-xl font-extrabold text-white mt-0.5">30 Menit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pengaturan Mode Feedback -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0 mt-0.5">
+              <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Mode Koreksi & Pembahasan Kuis</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Pilih kapan kunci jawaban dan pembahasan ditampilkan saat Anda mengerjakan kuis.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-100 p-1.5 rounded-xl border border-slate-200 shrink-0">
+            <button type="button" id="fb-mode-instant" onclick="setFeedbackMode('instant')"
+              class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm border border-slate-200">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
+              <span>Langsung Cek Jawaban</span>
+            </button>
+            <button type="button" id="fb-mode-end" onclick="setFeedbackMode('end')"
+              class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>Koreksi di Akhir Ujian</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Card 1: Simulasi Ujian Lengkap -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border-2 border-amber-400/80 hover:border-amber-500 transition flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute top-0 right-0 px-3 py-1 bg-amber-500 text-slate-950 text-[11px] font-extrabold rounded-bl-xl uppercase tracking-wider">
+            Rekomendasi Ujian
+          </div>
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">Simulasi Ujian Lengkap</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              25 soal acak campuran (Pilihan Tunggal, Multi-Jawaban, dan Benar/Salah) dengan batas waktu hitung mundur <strong class="text-slate-800">30 menit</strong> dan target kelulusan <strong class="text-emerald-700">80%</strong>.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">25 Soal Acak</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-medium border border-amber-200">Timer 30 Menit</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200">Passing Grade 80%</span>
+            </div>
+          </div>
+          <button onclick="startQuiz('simulation')" class="mt-6 w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
+            <span>Mulai Simulasi Ujian</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-amber-400"></i>
+          </button>
+        </div>
+
+        <!-- Card 2: Hafalan Esai / Flashcards -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-emerald-500/70 transition flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="book-open-check" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">Hafalan & Pembahasan Esai</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Kartu belajar interaktif (Flashcards) untuk 8 pertanyaan esai wajib dari lembar ujian Departemen MG (A) & (B), lengkap dengan kata kunci penilaian dan tanda hafal.
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">8 Soal Esai Utama</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-medium border border-emerald-200">Mode Kartu Balik</span>
+            </div>
+          </div>
+          <button onclick="openFlashcards()" class="mt-6 w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
+            <span>Buka Kartu Hafalan Esai</span>
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Latihan Per Kategori Section -->
+      <div class="space-y-3 pt-1">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="folder-kanban" class="w-5 h-5 text-amber-600"></i>
+            <span>Latihan Fokus Per Kategori Soal</span>
+          </h3>
+          <span class="text-xs text-slate-500 hidden sm:inline">Tanpa batas waktu • Cocok untuk pendalaman materi</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Category A: Single Choice -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-slate-400 transition flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-bold">Bagian A</span>
+                <span class="text-xs font-mono font-bold text-slate-500">18 Soal</span>
+              </div>
+              <h4 class="text-base font-bold text-slate-900">Pilihan Tunggal</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Pilih 1 jawaban paling tepat terkait standar ambang CO, SCBA, katup isolasi, drainer, dan prosedur penyalaan tungku.
+              </p>
+            </div>
+            <button onclick="startQuiz('single')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <span>Latihan Pilihan Tunggal</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Category B: Multi Choice -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-slate-400 transition flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 text-xs font-bold">Bagian B</span>
+                <span class="text-xs font-mono font-bold text-slate-500">9 Soal</span>
+              </div>
+              <h4 class="text-base font-bold text-slate-900">Multi-Jawaban</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Pilih semua opsi yang benar mengenai larangan di area gas, pengawasan hot work, penyelamatan, dan gejala keracunan.
+              </p>
+            </div>
+            <button onclick="startQuiz('multi')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <span>Latihan Multi-Jawaban</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Category C: True / False -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 hover:border-slate-400 transition flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">Bagian C</span>
+                <span class="text-xs font-mono font-bold text-slate-500">8 Soal</span>
+              </div>
+              <h4 class="text-base font-bold text-slate-900">Benar / Salah</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Evaluasi pernyataan prosedur purging nitrogen, pengujian 30 menit sebelum hot work, water seal, dan drainer gas.
+              </p>
+            </div>
+            <button onclick="startQuiz('boolean')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+              <span>Latihan Benar / Salah</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ANTARMUKA KUIS ==================== -->
+    <section id="view-quiz" class="hidden animate-fade-in space-y-5">
+      <!-- Top Quiz Status Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="quiz-mode-badge" class="px-3 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-bold uppercase tracking-wider">
+              Simulasi Ujian
+            </span>
+            <span id="quiz-fb-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-semibold">
+              Mode: Langsung Cek
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-slate-700">
+            Terjawab: <span id="quiz-answered-count" class="text-emerald-600 font-mono">0</span> / <span id="quiz-total-count" class="font-mono">25</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300 rounded-full" style="width: 4%"></div>
+        </div>
+      </div>
+
+      <!-- Main Grid: Question Card (Left) + Navigator Panel (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Box -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span id="q-number-label" class="text-sm sm:text-base font-extrabold text-slate-900">
+                Soal 1 dari 25
+              </span>
+              <span id="q-type-badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+                Pilihan Tunggal
+              </span>
+            </div>
+            <button type="button" onclick="toggleFlagQuestion()" id="btn-flag-q" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition">
+              <i data-lucide="flag" class="w-3.5 h-3.5"></i>
+              <span id="flag-q-text">Tandai Ragu</span>
+            </button>
+          </div>
+
+          <!-- Question Text -->
+          <div class="space-y-2">
+            <h2 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+              Memuat pertanyaan...
+            </h2>
+            <p id="q-instruction" class="text-xs text-slate-500 font-medium">
+              Pilih satu jawaban yang paling tepat.
+            </p>
+          </div>
+
+          <!-- Options Container -->
+          <div id="q-options-container" class="space-y-3">
+            <!-- Dynamically populated options -->
+          </div>
+
+          <!-- Action Button for Multi-Choice Instant Check -->
+          <div id="multi-check-wrapper" class="hidden pt-1">
+            <button type="button" id="btn-check-multi" onclick="submitMultiAnswerInstant()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Periksa Jawaban Multi-Pilihan</span>
+            </button>
+          </div>
+
+          <!-- Explanation Box (Shown when checked in instant mode) -->
+          <div id="q-explanation-box" class="hidden rounded-xl p-4 sm:p-5 border text-sm space-y-1.5 animate-fade-in">
+            <div class="flex items-center gap-2 font-extrabold" id="q-explanation-title">
+              <!-- Status icon & text -->
+            </div>
+            <p id="q-explanation-text" class="text-slate-700 leading-relaxed text-xs sm:text-sm"></p>
+          </div>
+
+          <!-- Bottom Navigation Buttons -->
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button type="button" id="btn-prev-q" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>Sebelumnya</span>
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="btn-next-q" onclick="navigateQuestion(1)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                <span>Selanjutnya</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="btn-finish-quiz" onclick="openFinishModal()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Selesai & Nilai</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Grid Navigator Sidebar -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="grid" class="w-4 h-4 text-slate-600"></i>
+              <span>Navigasi Nomor Soal</span>
+            </h3>
+            <span class="text-[11px] text-slate-500">Klik untuk lompat</span>
+          </div>
+
+          <div id="q-nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2">
+            <!-- Dynamically populated buttons -->
+          </div>
+
+          <!-- Legend -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-900 inline-block"></span>
+              <span>Sedang dibuka</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Terjawab / Benar</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+              <span>Salah (Mode Cek)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>
+              <span>Ditandai Ragu</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HASIL & EVALUASI ==================== -->
+    <section id="view-result" class="hidden animate-fade-in space-y-6">
+      <!-- Score Summary Banner -->
+      <div id="result-banner" class="rounded-2xl p-6 sm:p-8 text-white shadow-lg border relative overflow-hidden bg-slate-900 border-slate-700">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-xl">
+            <div id="result-status-pill" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              <span>STATUS: LULUS SERTIFIKASI</span>
+            </div>
+            <h2 id="result-headline" class="text-2xl sm:text-3xl font-extrabold text-white">
+              Selamat! Anda Memenuhi Standar Kelulusan
+            </h2>
+            <p id="result-subtext" class="text-slate-300 text-sm leading-relaxed">
+              Pemahaman Anda terhadap prosedur keselamatan gas batubara sudah melampaui batas minimum 80%.
+            </p>
+          </div>
+
+          <!-- Big Percentage Circle / Card -->
+          <div class="flex items-center gap-4 bg-slate-800/90 border border-slate-700 p-5 rounded-2xl shrink-0">
+            <div class="text-center">
+              <div class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Skor Akhir</div>
+              <div id="result-percentage" class="text-4xl sm:text-5xl font-black font-mono text-emerald-400 mt-1">
+                88%
+              </div>
+              <div class="text-xs text-slate-400 mt-1">Batas Lulus: 80%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Metrics Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-700/80">
+          <div class="bg-slate-800/60 rounded-xl p-3.5 border border-slate-700/60">
+            <div class="text-xs text-slate-400">Total Soal</div>
+            <div id="stat-total" class="text-xl font-extrabold text-white font-mono mt-0.5">25</div>
+          </div>
+          <div class="bg-emerald-950/50 rounded-xl p-3.5 border border-emerald-700/40">
+            <div class="text-xs text-emerald-300">Jawaban Benar</div>
+            <div id="stat-correct" class="text-xl font-extrabold text-emerald-400 font-mono mt-0.5">22</div>
+          </div>
+          <div class="bg-rose-950/50 rounded-xl p-3.5 border border-rose-700/40">
+            <div class="text-xs text-rose-300">Jawaban Salah</div>
+            <div id="stat-wrong" class="text-xl font-extrabold text-rose-400 font-mono mt-0.5">3</div>
+          </div>
+          <div class="bg-slate-800/60 rounded-xl p-3.5 border border-slate-700/60">
+            <div class="text-xs text-slate-400">Waktu Pengerjaan</div>
+            <div id="stat-time" class="text-xl font-extrabold text-amber-400 font-mono mt-0.5">12:45</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-sm">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Ulangi Soal yang Salah (<span id="retry-wrong-count">0</span>)</span>
+          </button>
+          <button onclick="restartCurrentMode()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+            <i data-lucide="play" class="w-4 h-4 text-emerald-400"></i>
+            <span>Mulai Kuis Baru</span>
+          </button>
+        </div>
+
+        <button onclick="goHome()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>Kembali ke Menu</span>
+        </button>
+      </div>
+
+      <!-- Review Section with Filter -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i data-lucide="file-search" class="w-5 h-5 text-slate-700"></i>
+            <span>Evaluasi & Pembahasan Jawaban</span>
+          </h3>
+
+          <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm self-start">
+            <button id="filter-all" onclick="filterReview('all')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">
+              Semua Soal
+            </button>
+            <button id="filter-wrong" onclick="filterReview('wrong')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              Hanya yang Salah
+            </button>
+            <button id="filter-correct" onclick="filterReview('correct')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              Hanya yang Benar
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list-container" class="space-y-4">
+          <!-- Dynamically populated review cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLASHCARDS ESAI ==================== -->
+    <section id="view-flashcards" class="hidden animate-fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold mb-1">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+            <span>Bagian C Ujian Tertulis • Departemen MG</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">Hafalan & Pembahasan Soal Esai</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Klik kartu untuk membalik dan melihat kunci jawaban lengkap beserta poin penilaian.</p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <div class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
+            Dihafal: <span id="fc-mastered-count" class="text-emerald-600 font-mono">0</span> / 8
+          </div>
+          <button onclick="goHome()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+
+      <!-- Flashcard Interactive Stage -->
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 px-1">
+          <span id="fc-counter">Kartu 1 dari 8</span>
+          <span id="fc-status-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs">Belum Hafal</span>
+        </div>
+
+        <!-- Card Box -->
+        <div onclick="flipFlashcard()" class="bg-white rounded-2xl shadow-md border-2 border-slate-200 hover:border-amber-400 transition cursor-pointer min-h-[290px] sm:min-h-[320px] p-6 sm:p-9 flex flex-col justify-between relative select-none">
+          <div class="flex items-center justify-between">
+            <span id="fc-side-label" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold uppercase tracking-wider">
+              Pertanyaan Esai
+            </span>
+            <span class="text-xs text-slate-400 flex items-center gap-1">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Klik kartu untuk balik</span>
+            </span>
+          </div>
+
+          <div id="fc-content-area" class="my-6">
+            <h3 id="fc-question-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+              Memuat pertanyaan esai...
+            </h3>
+            <div id="fc-answer-area" class="hidden space-y-3 animate-fade-in">
+              <p id="fc-answer-text" class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium"></p>
+              <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong class="font-bold">Poin Kunci Penilaian:</strong> <span id="fc-keywords-text"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-400">
+            <span>Departemen MG • Checker Gas Level 1</span>
+            <span id="fc-hint-footer">Ketuk untuk melihat kunci jawaban →</span>
+          </div>
+        </div>
+
+        <!-- Flashcard Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button onclick="prevFlashcard()" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button id="btn-toggle-mastered" onclick="toggleFlashcardMastered()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="btn-mastered-label">Tandai Sudah Hafal</span>
+          </button>
+
+          <button onclick="nextFlashcard()" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shadow-sm">
+            <span>Berikutnya</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Mini Dots Navigator -->
+        <div id="fc-dots" class="flex items-center justify-center gap-2 pt-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 mt-auto">
+    Aplikasi Simulasi Uji Kompetensi Operator Gas Batubara • Departemen MG (Checker Gas Level 1)
+  </footer>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4 animate-fade-in">
+      <div class="flex items-start gap-3">
+        <div id="modal-icon-bg" class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div class="space-y-1">
+          <h3 id="modal-title" class="text-base font-extrabold text-slate-900">Konfirmasi</h3>
+          <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Apakah Anda yakin?</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="modal-btn-cancel" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition">
+          Batal
+        </button>
+        <button id="modal-btn-confirm" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BANK SOAL LENGKAP (35 SOAL INTERAKTIF + 8 KARTU ESAI)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- A. PILIHAN TUNGGAL (18 Soal) ---
+      {
+        id: 1,
+        type: 'single',
+        question: 'Tiga faktor utama terjadinya insiden ledakan gas adalah...',
+        options: [
+          'Gas mudah terbakar, sumber api, energi panas',
+          'Gas N2, nyala api, udara',
+          'CO2, nyala api, udara',
+          'Nyala api, gas N2, udara'
+        ],
+        correct: [0],
+        explanation: 'Segitiga api/ledakan gas membutuhkan bahan bakar (gas mudah terbakar), oksidator/udara dalam rasio tertentu di ruang tertutup, dan sumber penyalaan (api/energi panas).'
+      },
+      {
+        id: 2,
+        type: 'single',
+        question: 'Pekerja tidak boleh berada pada posisi melawan arah angin dalam jarak ... m dan posisi searah arah angin dalam jarak ... m pada area pelepasan gas (desorpsi/bleeding).',
+        options: [
+          '5-10 m; 20-30 m',
+          '20-30 m; 50-100 m',
+          '30-50 m; 50-100 m',
+          '10-20 m; 30-50 m'
+        ],
+        correct: [1],
+        explanation: 'Area larangan saat pelepasan gas adalah 20–30 meter di sisi melawan arah angin (upwind) dan 50–100 meter di sisi searah arah angin (downwind), wajib dipasang safety line.'
+      },
+      {
+        id: 3,
+        type: 'single',
+        question: 'Segera meninggalkan lokasi kerja saat tekanan silinder pada alat bantu pernapasan oksigen berada di bawah...',
+        options: [
+          '10 MPa',
+          '5 MPa',
+          '3 MPa',
+          '7 MPa'
+        ],
+        correct: [1],
+        explanation: 'Jika tekanan silinder turun di bawah 5 MPa, pekerja harus segera mengevakuasi diri keluar dari area gas berbahaya.'
+      },
+      {
+        id: 4,
+        type: 'single',
+        question: 'Berapa MPa maksimal tekanan silinder alat bantu pernapasan udara (SCBA/respirator) penuh, dan pada tekanan berapa harus dilakukan pengisian ulang?',
+        options: [
+          'Maksimal 20 MPa, isi ulang < 5 MPa',
+          'Maksimal 30 MPa, isi ulang < 10 MPa',
+          'Maksimal 15 MPa, isi ulang < 3 MPa',
+          'Maksimal 30 MPa, isi ulang < 8 MPa'
+        ],
+        correct: [1],
+        explanation: 'Tekanan kerja maksimal silinder SCBA adalah 30 MPa dan wajib diisi ulang di stasiun proteksi gas jika tekanan kurang dari 10 MPa.'
+      },
+      {
+        id: 5,
+        type: 'single',
+        question: 'Wajib memakai masker gas/respirator saat konsentrasi karbon monoksida (CO) di lokasi kerja lebih dari...',
+        options: [
+          '50 ppm',
+          '80 ppm',
+          '24 ppm',
+          '100 ppm'
+        ],
+        correct: [2],
+        explanation: 'Ambang batas aman kerja kontinu 8 jam untuk CO adalah 24 ppm (30 mg/Nm³). Di atas 24 ppm wajib memakai alat pelindung pernapasan.'
+      },
+      {
+        id: 6,
+        type: 'single',
+        question: 'Kandungan karbon monoksida (CO) dalam Gas Oven Kokas (COG), Gas Tanur Tiup (BFG), dan Gas Tungku Konverter/Elektrik (LDG/EAFG) berturut-turut adalah...',
+        options: [
+          'COG: 6-9%, BFG: 23-30%, EAFG/LDG: 60-70%',
+          'COG: 23-30%, BFG: 6-9%, EAFG/LDG: 30-40%',
+          'COG: 60-70%, BFG: 30-40%, EAFG/LDG: 6-9%',
+          'COG: 30-40%, BFG: 60-70%, EAFG/LDG: 23-30%'
+        ],
+        correct: [0],
+        explanation: 'COG mengandung sekitar 6–9% CO (kaya H2 dan CH4), BFG mengandung 23–30% CO, dan gas konverter/tungku mengandung 60–70% CO (paling beracun).'
+      },
+      {
+        id: 7,
+        type: 'single',
+        question: 'Standar waktu kerja maksimal yang diperbolehkan pada konsentrasi CO sebesar 40 ppm, 80 ppm, dan 160 ppm secara berurutan adalah...',
+        options: [
+          '40 ppm: 2 jam; 80 ppm: 1 jam; 160 ppm: 30 menit',
+          '40 ppm: 60 menit; 80 ppm: 30 menit; 160 ppm: 15-20 menit',
+          '40 ppm: 90 menit; 80 ppm: 45 menit; 160 ppm: 20 menit',
+          '40 ppm: 8 jam; 80 ppm: 60 menit; 160 ppm: 30 menit'
+        ],
+        correct: [1],
+        explanation: '24 ppm = 8 jam; 40 ppm = 60 menit (1 jam); 80 ppm = 30 menit (0,5 jam); 160 ppm = 15–20 menit.'
+      },
+      {
+        id: 8,
+        type: 'single',
+        question: 'Cara menggunakan alat bantu pernapasan udara (SCBA/respirator) yang benar adalah...',
+        options: [
+          'Membuka sakelar/katup silinder terlebih dahulu kemudian memakai masker',
+          'Memakai masker terlebih dahulu kemudian membuka sakelar silinder',
+          'Langsung memakai masker tanpa membuka katup silinder',
+          'Membuka katup bypass penuh sebelum memasang tali pengikat'
+        ],
+        correct: [0],
+        explanation: 'Katup silinder dibuka terlebih dahulu untuk mengecek tekanan pada manometer dan memastikan aliran udara siap sebelum masker dirapatkan ke wajah.'
+      },
+      {
+        id: 9,
+        type: 'single',
+        question: 'Saat memasuki pipa gas atau fasilitas gas untuk pemeriksaan internal, tegangan listrik lampu penerangan aman yang digunakan tidak boleh melebihi...',
+        options: [
+          '220 V',
+          '36 V',
+          '24 V',
+          '12 V'
+        ],
+        correct: [3],
+        explanation: 'Tegangan keselamatan lampu penerangan di dalam pipa/fasilitas gas batubara adalah maksimal 12V untuk mencegah percikan listrik.'
+      },
+      {
+        id: 10,
+        type: 'single',
+        question: 'Perangkat yang dapat digunakan secara tersendiri sebagai pemutus sumber gas yang aman dan andal adalah...',
+        options: [
+          'Katup gate (Gate valve) dan katup kupu-kupu (Butterfly valve)',
+          'Katup kacamata (Goggle valve) atau Blind flange',
+          'Katup pembuangan (Bleeder valve) dan katup cek',
+          'Water seal tipe V saja'
+        ],
+        correct: [1],
+        explanation: 'Katup mekanis biasa (gate/butterfly) berpotensi bocor. Pemutus gas yang andal secara tersendiri adalah blind flange atau katup kacamata (goggle valve), sedangkan water seal harus dikombinasikan dengan katup mekanis.'
+      },
+      {
+        id: 11,
+        type: 'single',
+        question: 'Saat pompa minyak pada stasiun pemompaan tangki penampung gas (gas holder tipe kering) berhenti beroperasi akibat pemadaman listrik selama lebih dari ... jam, gas di dalam tangki harus dikosongkan.',
+        options: [
+          '1 jam',
+          '2 jam',
+          '3 jam',
+          '4 jam'
+        ],
+        correct: [1],
+        explanation: 'Jika pompa minyak penyegel piston mati total lebih dari 2 jam, lapisan minyak penyegel bisa habis sehingga gas wajib dikosongkan (bleeding).'
+      },
+      {
+        id: 12,
+        type: 'single',
+        question: 'Dalam identifikasi warna keselamatan pipa industri, pipa berwarna kuning menandakan media...',
+        options: [
+          'Oksigen',
+          'Uap (Steam)',
+          'Air',
+          'Nitrogen (sesuai kunci Bank Soal Checker Gas Level 1)'
+        ],
+        correct: [3],
+        explanation: 'Sesuai kunci Bank Soal Checker Gas Level 1, warna kuning dikategorikan untuk pipa Nitrogen.'
+      },
+      {
+        id: 13,
+        type: 'single',
+        question: 'Periode pengujian/kalibrasi rutin untuk perangkat alarm CO adalah setiap...',
+        options: [
+          '3 bulan',
+          '6 bulan',
+          '12 bulan',
+          '24 bulan'
+        ],
+        correct: [2],
+        explanation: 'Perangkat detektor/alarm CO wajib diuji dan dikalibrasi secara berkala setiap 12 bulan (1 tahun).'
+      },
+      {
+        id: 14,
+        type: 'single',
+        question: 'Sebelum memasukkan gas batubara ke dalam pipa baru atau pipa setelah perbaikan, kandungan oksigen (O2) di dalam pipa harus kurang dari...',
+        options: [
+          '5%',
+          '10%',
+          '7%',
+          '1%'
+        ],
+        correct: [3],
+        explanation: 'Setelah purging dengan nitrogen/uap, kadar O2 di dalam pipa harus di bawah 1% sebelum gas batubara dialirkan untuk mencegah campuran eksplosif.'
+      },
+      {
+        id: 15,
+        type: 'single',
+        question: 'Kadar oksigen aman saat bekerja di dalam ruang tertutup (confined space) berada pada kisaran...',
+        options: [
+          '19,5% – 23%',
+          '15% – 18%',
+          '12% – 15%',
+          '12% – 20%'
+        ],
+        correct: [0],
+        explanation: 'Kadar oksigen normal yang aman untuk pernapasan manusia di ruang terbatas adalah 19,5% hingga 23,5% (23%).'
+      },
+      {
+        id: 16,
+        type: 'single',
+        question: 'Untuk pipa gas dengan diameter lebih kecil dari ..., Anda dapat langsung menutup katup gas dan memotong sumber gas untuk memadamkan api jika terjadi kebakaran pipa.',
+        options: [
+          '80 mm',
+          '100 mm',
+          '150 mm',
+          '200 mm'
+        ],
+        correct: [1],
+        explanation: 'Jika diameter pipa gas < 100 mm, sumber gas dapat langsung ditutup. Jika > 100 mm, tekanan harus diturunkan secara bertahap (dijaga tetap positif di atas 50–100 Pa) agar api tidak masuk ke dalam pipa dan meledak.'
+      },
+      {
+        id: 17,
+        type: 'single',
+        question: 'Ketika menyalakan api di tungku yang sistem pembakarannya memiliki tekanan negatif tertentu, prosedur penyalaan api yang benar adalah...',
+        options: [
+          'Nyalakan api (pilot/obor) terlebih dahulu, kemudian kirimkan gas secara perlahan',
+          'Kirimkan gas terlebih dahulu, kemudian nyalakan api',
+          'Nyalakan api dan kirimkan gas secara bersamaan',
+          'Buka penuh katup gas lalu nyalakan pemantik dari jauh'
+        ],
+        correct: [0],
+        explanation: '"Api menunggu gas" — sumber api harus sudah menyala sebelum katup gas dibuka agar gas tidak terakumulasi di dalam tungku dan meledak.'
+      },
+      {
+        id: 18,
+        type: 'single',
+        question: 'Berapa perbandingan kompresi dada dan ventilasi pada tindakan Resusitasi Jantung Paru (RJP) untuk korban henti napas/jantung?',
+        options: [
+          '30 kompresi : 2 ventilasi',
+          '30 kompresi : 4 ventilasi',
+          '15 kompresi : 2 ventilasi',
+          '30 kompresi : 6 ventilasi'
+        ],
+        correct: [0],
+        explanation: 'Standar pertolongan pertama RJP (CPR) adalah rasio 30:2 (30 kali kompresi dada diikuti 2 kali napas buatan).'
+      },
+
+      // --- B. MULTI-JAWABAN (9 Soal) ---
+      {
+        id: 19,
+        type: 'multi',
+        question: 'Hal-hal yang DILARANG dilakukan di dalam area gas batubara meliputi...',
+        options: [
+          'Bersinggah / berlama-lama tanpa kepentingan',
+          'Tidur',
+          'Berbincang-bincang / berkumpul',
+          'Menghangatkan badan',
+          'Melakukan inspeksi berdua membawa detektor CO'
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: 'Area gas berisiko tinggi keracunan dan kebakaran; pekerja dilarang keras singgah, tidur, mengobrol, atau menghangatkan badan di dekat fasilitas gas.'
+      },
+      {
+        id: 20,
+        type: 'multi',
+        question: 'Bagaimana cara melakukan pengawasan saat pekerjaan panas (hot work) pada peralatan gas?',
+        options: [
+          'Memeriksa izin kerja panas (hot work permit) dan memastikan langkah aman telah dilakukan',
+          'Memeriksa apakah kegiatan blowing/purging telah selesai dan grounding berfungsi aman',
+          'Memeriksa apakah di sekitar lokasi kerja terdapat bahan mudah terbakar dan meledak',
+          'Melakukan pengukuran konsentrasi gas apakah memenuhi standar aman (CO <= 24 ppm & uji ledakan lolos)',
+          'Membiarkan kabel las diikat ke pipa gas sebagai grounding'
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: 'Pengawas hot work wajib memverifikasi izin kerja, hasil purging, kebersihan area dari bahan mudah terbakar, serta pengukuran konsentrasi CO dan uji ledak (3 kali berturut-turut).'
+      },
+      {
+        id: 21,
+        type: 'multi',
+        question: 'Penolong insiden ledakan atau kebocoran gas harus melakukan hal berikut untuk mencegah terjadinya keracunan gas...',
+        options: [
+          'Melakukan perlindungan diri (memakai SCBA/respirator)',
+          'Membawa alat pendeteksi gas portabel (CO & O2)',
+          'Membawa alat komunikasi yang aman',
+          'Saling melindungi dan mengawasi (sistem buddy / minimal 2 orang)',
+          'Masuk sendirian secepat mungkin tanpa alat bantu napas'
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: 'Penyelamat dilarang masuk tanpa SCBA, detektor gas, alat komunikasi, dan sistem pengawasan berpasangan.'
+      },
+      {
+        id: 22,
+        type: 'multi',
+        question: 'Gejala keracunan gas batubara (CO) tingkat SEDANG adalah...',
+        options: [
+          'Seluruh tubuh lemah',
+          'Kesadaran awal masih jelas tetapi tidak ada kemampuan menolong diri sendiri',
+          'Kesadaran melemah, mengantuk, inkontinensia, bahkan pingsan',
+          'Edema otak, koma mendalam, dan gagal napas'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Keracunan ringan ditandai sakit kepala, mual, muntah; tingkat sedang ditandai tubuh lemas tak mampu menyelamatkan diri sendiri hingga pingsan; tingkat berat ditandai koma, edema otak/paru, dan gagal napas.'
+      },
+      {
+        id: 23,
+        type: 'multi',
+        question: 'Gejala keracunan gas batubara tingkat BERAT meliputi...',
+        options: [
+          'Edema (pembengkakan) otak dan koma',
+          'Gagal napas',
+          'Edema paru-paru dan pendarahan saluran pencernaan',
+          'Hanya pusing ringan dan mual'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Keracunan berat mengancam nyawa dengan komplikasi koma, pembengkakan otak/paru, dan henti napas.'
+      },
+      {
+        id: 24,
+        type: 'multi',
+        question: 'Alarm CO atau detektor gas portabel DILARANG berkontak langsung dengan...',
+        options: [
+          'Suhu tinggi',
+          'Bahan minyak / pelumas',
+          'Air',
+          'Udara ambient di saku luar baju kerja'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Sensor elektrokimia pada detektor CO dapat rusak atau tersumbat jika terkena air, minyak, atau suhu tinggi. Detektor dipasang di luar saku seragam kerja bagian atas (zona pernapasan).'
+      },
+      {
+        id: 25,
+        type: 'multi',
+        question: 'Tindakan yang DILARANG keras dilakukan setelah terjadi insiden gas adalah...',
+        options: [
+          'Bekerja secara sembrono tanpa prosedur',
+          'Memberikan pertolongan dalam kondisi bahaya tanpa APD/respirator',
+          'Mengaktifkan alarm darurat dan mengevakuasi area',
+          'Menjaga tekanan positif atau menyalurkan nitrogen pengaman'
+        ],
+        correct: [0, 1],
+        explanation: 'Banyak korban jiwa tambahan terjadi karena penolong masuk secara sembrono tanpa SCBA. Booster gas dan penyegelan nitrogen justru TIDAK boleh sembarangan dihentikan jika dibutuhkan untuk menjaga tekanan positif.'
+      },
+      {
+        id: 26,
+        type: 'multi',
+        question: 'Fasilitas yang DILARANG dibangun di dalam area gas batubara adalah...',
+        options: [
+          'Ruang rapat',
+          'Ruang aktivitas',
+          'Ruang istirahat',
+          'Ruang ganti pakaian',
+          'Pos pemantauan bertekanan positif khusus operator yang memenuhi syarat K3'
+        ],
+        correct: [0, 1, 2, 3],
+        explanation: 'Bangunan tempat berkumpul atau beristirahat pekerja dilarang keras didirikan di area gas.'
+      },
+      {
+        id: 27,
+        type: 'multi',
+        question: 'Desorpsi / pelepasan gas (gas bleeding/venting) terbagi menjadi...',
+        options: [
+          'Desorpsi gas untuk kegiatan blowing (purging)',
+          'Desorpsi gas yang berlebihan (overpressure/excess gas)',
+          'Desorpsi gas setelah terjadi insiden (darurat)',
+          'Desorpsi gas ke dalam ruangan tertutup'
+        ],
+        correct: [0, 1, 2],
+        explanation: 'Tiga jenis pelepasan gas ke atmosfer melalui pipa venting adalah pelepasan blowing/purging, pelepasan kelebihan gas, dan pelepasan darurat/insiden.'
+      },
+
+      // --- C. BENAR / SALAH (8 Soal) ---
+      {
+        id: 28,
+        type: 'boolean',
+        question: 'Sebelum memasuki tangki penampung gas (gas holder) untuk melakukan pekerjaan maintenance, harus menggunakan metode pertukaran udara yang menggantikan media gas secara langsung.',
+        options: ['BENAR', 'SALAH'],
+        correct: [1],
+        explanation: 'SALAH. Dilarang mengganti gas batubara langsung dengan udara karena akan melewati batas ledakan (explosive range). Harus menggunakan media inert seperti Nitrogen (N2) atau uap air (steam) terlebih dahulu sebelum udara dimasukkan.'
+      },
+      {
+        id: 29,
+        type: 'boolean',
+        question: 'Setelah penyaluran uap atau nitrogen selama 20 menit pada pipa gas, pekerjaan panas (pengelasan) dapat langsung dilakukan tanpa pengujian gas.',
+        options: ['BENAR', 'SALAH'],
+        correct: [1],
+        explanation: 'SALAH. Tidak ada patokan waktu 20 menit langsung kerja; pekerjaan panas hanya boleh dilakukan setelah hasil uji kandungan gas/ledak (3 kali berturut-turut) dan kadar O2 dinyatakan memenuhi syarat dalam waktu 30 menit sebelum operasi.'
+      },
+      {
+        id: 30,
+        type: 'boolean',
+        question: 'Water seal tipe V saja merupakan perangkat pemutus sumber gas yang sangat aman secara tersendiri.',
+        options: ['BENAR', 'SALAH'],
+        correct: [1],
+        explanation: 'SALAH. Water seal (termasuk tipe V) bukan perangkat pemutus gas yang andal jika berdiri sendiri karena air dapat menguap atau terdorong lonjakan tekanan; harus dikombinasikan dengan katup penutup mekanis atau blind flange.'
+      },
+      {
+        id: 31,
+        type: 'boolean',
+        question: 'Selama operasi pekerjaan panas (pengelasan), kedua kabel las boleh diikat pada pipa gas untuk grounding.',
+        options: ['BENAR', 'SALAH'],
+        correct: [1],
+        explanation: 'SALAH. Mengikat kabel massa/grounding las pada pipa gas sangat berbahaya karena dapat menimbulkan percikan api atau pemanasan lokal yang memicu ledakan.'
+      },
+      {
+        id: 32,
+        type: 'boolean',
+        question: 'Sebelum pekerjaan panas dimulai, harus dilakukan deteksi konsentrasi gas dan oksigen dalam waktu 30 menit sebelum operasi.',
+        options: ['BENAR', 'SALAH'],
+        correct: [0],
+        explanation: 'BENAR. Pengukuran gas wajib dilakukan maksimal 30 menit sebelum pekerjaan panas dimulai (dan diulang jika pekerjaan tertunda >30 menit).'
+      },
+      {
+        id: 33,
+        type: 'boolean',
+        question: 'Selama operasi pekerjaan panas, bahan mudah terbakar dalam radius 10 meter dari titik panas harus dibersihkan atau diisolasi.',
+        options: ['BENAR', 'SALAH'],
+        correct: [0],
+        explanation: 'BENAR. Radius aman dari bahan mudah terbakar di sekitar titik pengelasan adalah minimal 10 meter.'
+      },
+      {
+        id: 34,
+        type: 'boolean',
+        question: 'Drainer gas (water seal drainer) tidak boleh dihubungkan langsung secara vertikal ke pipa utama gas, serta tidak boleh digunakan sebagai titik pengikat atau digantung di udara.',
+        options: ['BENAR', 'SALAH'],
+        correct: [0],
+        explanation: 'BENAR. Pipa kondensat dari pipa utama ke drainer harus memiliki kemiringan/belokan dan dipasang katup isolasi, serta unit drainer harus berdiri kokoh di atas pondasi 100–200 mm di atas tanah.'
+      },
+      {
+        id: 35,
+        type: 'boolean',
+        question: 'Saat melakukan kegiatan maintenance pada peralatan gas atau di area gas, personel minimal harus terdiri dari dua orang atau lebih (tidak termasuk pengawas kerja).',
+        options: ['BENAR', 'SALAH'],
+        correct: [0],
+        explanation: 'BENAR. Pekerjaan di area gas dilarang dilakukan sendirian; minimal 2 pekerja pelaksana ditambah petugas pengawas keselamatan.'
+      }
+    ];
+
+    // --- D. 8 KARTU ESAI (FLASHCARDS) ---
+    const ESSAY_FLASHCARDS = [
+      {
+        id: 'E1',
+        question: 'Sebutkan 3 macam pelepasan gas (desorpsi / gas venting)!',
+        answer: '1) Pelepasan gas blowing/purging (吹扫放散) saat pembersihan pipa/fasilitas.\n2) Pelepasan gas berlebih/overpressure (过剩放散) saat tekanan sistem melebihi batas.\n3) Pelepasan gas darurat/insiden (事故放散) saat terjadi keadaan darurat.',
+        keywords: 'Blowing/Purging, Overpressure/Berlebih, Darurat/Insiden'
+      },
+      {
+        id: 'E2',
+        question: 'Apa yang dimaksud dengan drainer gas (water seal drainer)?',
+        answer: 'Perangkat penyekat air (water seal) pada jaringan pipa gas batubara yang berfungsi membuang air kondensat dan kotoran ter/debu dari dalam pipa secara otomatis tanpa membiarkan gas beracun bocor keluar, sekaligus menahan lonjakan tekanan tertentu.',
+        keywords: 'Penyekat air (water seal), buang air kondensat & debu, cegah kebocoran gas'
+      },
+      {
+        id: 'E3',
+        question: 'Apa itu respirator udara bertekanan positif (SCBA) dan berapa lama waktu penggunaannya?',
+        answer: 'Alat bantu pernapasan mandiri (Self-Contained Breathing Apparatus) yang menjaga tekanan di dalam masker selalu lebih tinggi daripada tekanan udara luar sehingga gas beracun tidak masuk meski masker sedikit renggang. Durasi efektif pemakaian tabung standar (6,8L / 30 MPa) adalah sekitar 30–45 menit.',
+        keywords: 'Tekanan positif dalam masker, cegah gas masuk, durasi 30–45 menit'
+      },
+      {
+        id: 'E4',
+        question: 'Sebutkan 3 bahaya utama gas batubara!',
+        answer: '1) Mudah menyebabkan keracunan (karena kandungan Karbon Monoksida / CO tinggi).\n2) Mudah terbakar.\n3) Mudah meledak (apabila bercampur udara pada rasio tertentu di ruang tertutup dan terkena sumber panas/api).',
+        keywords: 'Mudah keracunan (CO), Mudah terbakar, Mudah meledak'
+      },
+      {
+        id: 'E5',
+        question: 'Apa yang dimaksud dengan ruang terbatas (confined space)?',
+        answer: 'Ruangan yang tertutup sebagian atau seluruhnya, memiliki akses keluar-masuk yang terbatas, tidak dirancang untuk tempat kerja terus-menerus, dan berpotensi memiliki atmosfer berbahaya (kekurangan oksigen <19,5%, gas beracun CO/H2S, atau gas mudah meledak).',
+        keywords: 'Akses terbatas, bukan tempat kerja terus-menerus, potensi atmosfer berbahaya (O2 <19,5% / CO)'
+      },
+      {
+        id: 'E6',
+        question: 'Sebutkan respon tubuh manusia pada konsentrasi CO di area kerja beserta batas waktu kerjanya!',
+        answer: '• ≤ 24 ppm (30 mg/Nm³): Aman bekerja kontinu 8 jam.\n• 40 ppm (50 mg/Nm³): Maksimal 60 menit.\n• 80 ppm (100 mg/Nm³): Maksimal 30 menit.\n• 160 ppm (200 mg/Nm³): Maksimal 15–20 menit (pusing, mual).\n• > 5000 ppm: Kematian dalam hitungan menit.',
+        keywords: '24 ppm (8 jam), 40 ppm (60 mnt), 80 ppm (30 mnt), 160 ppm (15-20 mnt), 5000 ppm (kematian cepat)'
+      },
+      {
+        id: 'E7',
+        question: 'Sebutkan tingkat surat izin pekerjaan panas (Hot Work) di area gas!',
+        answer: '1) Pekerjaan Panas Tingkat Khusus: Pada peralatan/pipa gas yang masih beroperasi/berisi gas.\n2) Pekerjaan Panas Tingkat I: Di area berbahaya gas / jarak dekat fasilitas gas yang telah diisolasi & purging.\n3) Pekerjaan Panas Tingkat II: Di luar area terlarang namun masih dalam radius pengawasan pabrik.',
+        keywords: 'Tingkat Khusus (berisi gas), Tingkat I (area fasilitas gas diisolasi), Tingkat II (area luar pengawasan)'
+      },
+      {
+        id: 'E8',
+        question: 'Sebutkan minimal 5 tim penanganan darurat yang dibentuk saat terjadi kecelakaan gas!',
+        answer: '1) Tim Komando Lapangan.\n2) Tim Penyelamatan & Evakuasi (Rescue / Proteksi Gas).\n3) Tim Pemadam Kebakaran.\n4) Tim Medis / P3K.\n5) Tim Pengamanan Area & Isolasi / Perbaikan Teknis.',
+        keywords: 'Komando, Penyelamatan/Rescue, Pemadam Kebakaran, Medis/P3K, Pengamanan & Perbaikan Teknis'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE APLIKASI
+    // =========================================================================
+    let state = {
+      currentView: 'home', // 'home' | 'quiz' | 'result' | 'flashcards'
+      feedbackMode: 'instant', // 'instant' | 'end'
+      quizMode: 'simulation', // 'simulation' | 'single' | 'multi' | 'boolean' | 'retry'
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {}, // { [questionId]: number[] }
+      checkedStatus: {}, // { [questionId]: boolean } -> true if checked in instant mode
+      flaggedQuestions: {}, // { [questionId]: boolean }
+      timerSeconds: 1800, // 30 minutes
+      timerInterval: null,
+      startTime: null,
+      elapsedSeconds: 0,
+      reviewFilter: 'all', // 'all' | 'wrong' | 'correct'
+      // Flashcard state
+      fcIndex: 0,
+      fcFlipped: false,
+      fcMastered: {} // { [id]: boolean }
+    };
+
+    // =========================================================================
+    // 3. INISIALISASI & UTILITAS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function arraysEqual(a, b) {
+      if (!a || !b || a.length !== b.length) return false;
+      const sa = [...a].sort((x, y) => x - y);
+      const sb = [...b].sort((x, y) => x - y);
+      return sa.every((val, idx) => val === sb[idx]);
+    }
+
+    function formatTime(totalSecs) {
+      const mins = Math.floor(totalSecs / 60);
+      const secs = totalSecs % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function switchView(viewName) {
+      state.currentView = viewName;
+      ['home', 'quiz', 'result', 'flashcards'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewName);
+      });
+
+      const homeNavBtn = document.getElementById('btn-home-nav');
+      const timerBox = document.getElementById('header-timer-box');
+
+      if (viewName === 'home') {
+        homeNavBtn.classList.add('hidden');
+        homeNavBtn.classList.remove('flex');
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+      } else {
+        homeNavBtn.classList.remove('hidden');
+        homeNavBtn.classList.add('flex');
+      }
+
+      if (viewName !== 'quiz') {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. PENGATURAN MENU UTAMA
+    // =========================================================================
+    function setFeedbackMode(mode) {
+      state.feedbackMode = mode;
+      const btnInstant = document.getElementById('fb-mode-instant');
+      const btnEnd = document.getElementById('fb-mode-end');
+
+      if (mode === 'instant') {
+        btnInstant.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm border border-slate-200';
+        btnEnd.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+      } else {
+        btnEnd.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-slate-900 shadow-sm border border-slate-200';
+        btnInstant.className = 'flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900';
+      }
+    }
+
+    function startQuiz(mode, customQuestions = null) {
+      stopTimer();
+      state.quizMode = mode;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.checkedStatus = {};
+      state.flaggedQuestions = {};
+      state.startTime = Date.now();
+      state.elapsedSeconds = 0;
+
+      if (customQuestions) {
+        state.questions = customQuestions;
+      } else if (mode === 'simulation') {
+        // Ambil 25 soal acak campuran dari total 35 soal
+        state.questions = shuffleArray(QUESTION_BANK).slice(0, 25);
+      } else {
+        state.questions = QUESTION_BANK.filter(q => q.type === mode);
+      }
+
+      // Setup Badge Mode
+      const modeLabels = {
+        simulation: 'Simulasi Ujian (25 Soal)',
+        single: 'Latihan Pilihan Tunggal',
+        multi: 'Latihan Multi-Jawaban',
+        boolean: 'Latihan Benar / Salah',
+        retry: 'Ulangi Soal yang Salah'
+      };
+      document.getElementById('quiz-mode-badge').textContent = modeLabels[mode] || 'Latihan Kuis';
+      document.getElementById('quiz-fb-badge').textContent =
+        state.feedbackMode === 'instant' ? 'Mode: Langsung Cek Jawaban' : 'Mode: Koreksi di Akhir';
+      document.getElementById('quiz-total-count').textContent = state.questions.length;
+
+      // Setup Timer for Simulation Mode
+      const timerBox = document.getElementById('header-timer-box');
+      if (mode === 'simulation') {
+        state.timerSeconds = 30 * 60;
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        updateTimerDisplay();
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds--;
+          updateTimerDisplay();
+          if (state.timerSeconds <= 0) {
+            stopTimer();
+            finishQuiz(true);
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+      }
+
+      switchView('quiz');
+      renderQuizQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const textEl = document.getElementById('header-timer-text');
+      const boxEl = document.getElementById('header-timer-box');
+      textEl.textContent = formatTime(Math.max(0, state.timerSeconds));
+
+      if (state.timerSeconds <= 180) {
+        boxEl.classList.remove('text-amber-400', 'border-slate-700');
+        boxEl.classList.add('text-rose-400', 'border-rose-500/60', 'animate-pulse');
+      } else {
+        boxEl.classList.add('text-amber-400', 'border-slate-700');
+        boxEl.classList.remove('text-rose-400', 'border-rose-500/60', 'animate-pulse');
+      }
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDER & INTERAKSI KUIS
+    // =========================================================================
+    function renderQuizQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      const selected = state.userAnswers[q.id] || [];
+      const isChecked = !!state.checkedStatus[q.id];
+
+      // Update Header Info & Progress
+      document.getElementById('q-number-label').textContent = `Soal ${state.currentIndex + 1} dari ${total}`;
+      const answeredCount = Object.keys(state.userAnswers).filter(id => state.userAnswers[id]?.length > 0).length;
+      document.getElementById('quiz-answered-count').textContent = answeredCount;
+
+      const progressPct = ((state.currentIndex + 1) / total) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+      // Type Badge & Instruction
+      const typeBadge = document.getElementById('q-type-badge');
+      const instructionEl = document.getElementById('q-instruction');
+      if (q.type === 'single') {
+        typeBadge.textContent = 'Pilihan Tunggal';
+        typeBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200';
+        instructionEl.textContent = 'Pilih satu jawaban yang paling tepat.';
+      } else if (q.type === 'multi') {
+        typeBadge.textContent = 'Multi-Jawaban';
+        typeBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200';
+        instructionEl.textContent = 'Pilih SEMUA jawaban yang benar (bisa lebih dari satu pilihan).';
+      } else {
+        typeBadge.textContent = 'Benar / Salah';
+        typeBadge.className = 'px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200';
+        instructionEl.textContent = 'Tentukan apakah pernyataan di atas BENAR atau SALAH.';
+      }
+
+      // Flag Button State
+      const isFlagged = !!state.flaggedQuestions[q.id];
+      const flagBtn = document.getElementById('btn-flag-q');
+      const flagText = document.getElementById('flag-q-text');
+      if (isFlagged) {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-400 bg-amber-100 text-amber-900 transition';
+        flagText.textContent = 'Ditandai Ragu';
+      } else {
+        flagBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition';
+        flagText.textContent = 'Tandai Ragu';
+      }
+
+      // Question Text
+      document.getElementById('q-text').textContent = q.question;
+
+      // Render Options
+      const optionsContainer = document.getElementById('q-options-container');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      q.options.forEach((optText, idx) => {
+        const isSelected = selected.includes(idx);
+        const isCorrectOpt = q.correct.includes(idx);
+
+        let cardClass = 'border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50/70 text-slate-800';
+        let badgeClass = 'bg-slate-100 text-slate-700 border-slate-300';
+        let statusIcon = '';
+
+        if (isChecked) {
+          // Instant feedback checked state
+          if (isCorrectOpt && isSelected) {
+            cardClass = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>';
+          } else if (isCorrectOpt && !isSelected) {
+            cardClass = 'border-emerald-400 border-dashed bg-emerald-50/40 text-emerald-900';
+            badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-400';
+            statusIcon = '<span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded shrink-0">Kunci Benar</span>';
+          } else if (!isCorrectOpt && isSelected) {
+            cardClass = 'border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>';
+          } else {
+            cardClass = 'border-slate-200 bg-slate-50/50 text-slate-400 opacity-75';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-slate-900 bg-slate-900/5 text-slate-900 ring-1 ring-slate-900';
+          badgeClass = 'bg-slate-900 text-amber-400 border-slate-900';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isChecked;
+        btn.onclick = () => handleOptionSelect(idx);
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-center justify-between gap-3 ${cardClass} ${isChecked ? 'cursor-default' : 'cursor-pointer'}`;
+
+        const leftIndicator = q.type === 'multi'
+          ? `<span class="w-6 h-6 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">
+               ${isSelected ? '✓' : letters[idx]}
+             </span>`
+          : `<span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeClass}">
+               ${letters[idx]}
+             </span>`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${leftIndicator}
+            <span class="text-xs sm:text-sm font-semibold leading-snug">${optText}</span>
+          </div>
+          ${statusIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Multi-choice Check Button Visibility
+      const multiCheckWrapper = document.getElementById('multi-check-wrapper');
+      if (state.feedbackMode === 'instant' && q.type === 'multi' && !isChecked) {
+        multiCheckWrapper.classList.remove('hidden');
+        const checkBtn = document.getElementById('btn-check-multi');
+        checkBtn.disabled = selected.length === 0;
+        checkBtn.classList.toggle('opacity-50', selected.length === 0);
+      } else {
+        multiCheckWrapper.classList.add('hidden');
+      }
+
+      // Explanation Box Visibility
+      const expBox = document.getElementById('q-explanation-box');
+      if (isChecked) {
+        const isCorrect = arraysEqual(selected, q.correct);
+        expBox.classList.remove('hidden');
+        if (isCorrect) {
+          expBox.className = 'rounded-xl p-4 sm:p-5 border border-emerald-200 bg-emerald-50/90 text-sm space-y-1.5 animate-fade-in';
+          document.getElementById('q-explanation-title').innerHTML = `
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>
+            <span class="text-emerald-800">Jawaban Anda Benar!</span>
+          `;
+        } else {
+          expBox.className = 'rounded-xl p-4 sm:p-5 border border-rose-200 bg-rose-50/90 text-sm space-y-1.5 animate-fade-in';
+          document.getElementById('q-explanation-title').innerHTML = `
+            <i data-lucide="x-circle" class="w-5 h-5 text-rose-600"></i>
+            <span class="text-rose-800">Jawaban Belum Tepat</span>
+          `;
+        }
+        document.getElementById('q-explanation-text').textContent = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Navigation Buttons State
+      document.getElementById('btn-prev-q').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      if (state.currentIndex === total - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+      }
+
+      renderQuestionNavigator();
+      lucide.createIcons();
+    }
+
+    function handleOptionSelect(optIdx) {
+      const q = state.questions[state.currentIndex];
+      if (state.checkedStatus[q.id]) return;
+
+      if (q.type === 'single' || q.type === 'boolean') {
+        state.userAnswers[q.id] = [optIdx];
+        if (state.feedbackMode === 'instant') {
+          state.checkedStatus[q.id] = true;
+        }
+      } else if (q.type === 'multi') {
+        const current = state.userAnswers[q.id] || [];
+        if (current.includes(optIdx)) {
+          state.userAnswers[q.id] = current.filter(i => i !== optIdx);
+        } else {
+          state.userAnswers[q.id] = [...current, optIdx];
+        }
+      }
+
+      renderQuizQuestion();
+    }
+
+    function submitMultiAnswerInstant() {
+      const q = state.questions[state.currentIndex];
+      const selected = state.userAnswers[q.id] || [];
+      if (selected.length === 0) return;
+      state.checkedStatus[q.id] = true;
+      renderQuizQuestion();
+    }
+
+    function toggleFlagQuestion() {
+      const q = state.questions[state.currentIndex];
+      state.flaggedQuestions[q.id] = !state.flaggedQuestions[q.id];
+      renderQuizQuestion();
+    }
+
+    function navigateQuestion(delta) {
+      const newIdx = state.currentIndex + delta;
+      if (newIdx >= 0 && newIdx < state.questions.length) {
+        state.currentIndex = newIdx;
+        renderQuizQuestion();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      state.currentIndex = idx;
+      renderQuizQuestion();
+    }
+
+    function renderQuestionNavigator() {
+      const grid = document.getElementById('q-nav-grid');
+      grid.innerHTML = '';
+
+      state.questions.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const ans = state.userAnswers[q.id] || [];
+        const hasAnswered = ans.length > 0;
+        const isChecked = !!state.checkedStatus[q.id];
+        const isFlagged = !!state.flaggedQuestions[q.id];
+
+        let btnStyle = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+
+        if (isChecked) {
+          const isRight = arraysEqual(ans, q.correct);
+          btnStyle = isRight
+            ? 'bg-emerald-500 text-white border-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600';
+        } else if (isFlagged) {
+          btnStyle = 'bg-amber-400 text-slate-950 border-amber-500';
+        } else if (hasAnswered) {
+          btnStyle = 'bg-emerald-500 text-white border-emerald-600';
+        }
+
+        if (isCurrent) {
+          btnStyle += ' ring-2 ring-offset-1 ring-slate-900 font-black';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.textContent = idx + 1;
+        btn.className = `h-9 rounded-lg border text-xs font-bold font-mono transition flex items-center justify-center ${btnStyle}`;
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 6. PENYELESAIAN KUIS & LAYAR HASIL
+    // =========================================================================
+    function openFinishModal() {
+      const total = state.questions.length;
+      const answered = Object.keys(state.userAnswers).filter(id => state.userAnswers[id]?.length > 0).length;
+      const unanswered = total - answered;
+
+      const desc = unanswered > 0
+        ? `Masih ada ${unanswered} soal yang belum Anda jawab. Apakah Anda yakin ingin mengakhiri dan melihat nilai sekarang?`
+        : `Anda telah menjawab seluruh ${total} soal. Selesaikan kuis dan lihat hasil evaluasi Anda sekarang?`;
+
+      showModal(
+        'Selesaikan & Hitung Nilai?',
+        desc,
+        'Ya, Selesaikan',
+        () => finishQuiz(false),
+        'emerald'
+      );
+    }
+
+    function finishQuiz(isTimeUp = false) {
+      stopTimer();
+      state.elapsedSeconds = Math.floor((Date.now() - state.startTime) / 1000);
+
+      let correctCount = 0;
+      const wrongList = [];
+
+      state.questions.forEach(q => {
+        const ans = state.userAnswers[q.id] || [];
+        if (arraysEqual(ans, q.correct)) {
+          correctCount++;
+        } else {
+          wrongList.push(q);
+        }
+      });
+
+      const total = state.questions.length;
+      const wrongCount = total - correctCount;
+      const percentage = Math.round((correctCount / total) * 100);
+      const isPassed = percentage >= 80;
+
+      // Update Result Banner UI
+      const statusPill = document.getElementById('result-status-pill');
+      const headline = document.getElementById('result-headline');
+      const subtext = document.getElementById('result-subtext');
+      const pctEl = document.getElementById('result-percentage');
+
+      pctEl.textContent = `${percentage}%`;
+
+      if (isPassed) {
+        statusPill.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+        statusPill.innerHTML = '<i data-lucide="award" class="w-4 h-4"></i><span>STATUS: LULUS (≥ 80%)</span>';
+        headline.textContent = isTimeUp ? 'Waktu Habis — Anda Tetap Lulus!' : 'Selamat! Anda Lulus Standar Uji Kompetensi';
+        subtext.textContent = 'Penguasaan Anda terhadap prosedur keselamatan gas batubara Departemen MG sudah sangat baik.';
+        pctEl.className = 'text-4xl sm:text-5xl font-black font-mono text-emerald-400 mt-1';
+      } else {
+        statusPill.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/40';
+        statusPill.innerHTML = '<i data-lucide="alert-octagon" class="w-4 h-4"></i><span>STATUS: BELUM LULUS (< 80%)</span>';
+        headline.textContent = isTimeUp ? 'Waktu Ujian Telah Habis' : 'Terus Berlatih untuk Mencapai 80%';
+        subtext.textContent = 'Pelajari kembali pembahasan pada soal yang salah, lalu gunakan tombol "Ulangi Soal yang Salah" untuk memperkuat hafalan.';
+        pctEl.className = 'text-4xl sm:text-5xl font-black font-mono text-rose-400 mt-1';
+      }
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+      document.getElementById('stat-time').textContent = formatTime(state.elapsedSeconds);
+
+      // Retry Wrong Button
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      document.getElementById('retry-wrong-count').textContent = wrongCount;
+      if (wrongCount === 0) {
+        retryBtn.classList.add('hidden');
+      } else {
+        retryBtn.classList.remove('hidden');
+      }
+
+      state.reviewFilter = 'all';
+      updateReviewFilterButtons();
+      renderReviewList();
+      switchView('result');
+    }
+
+    function filterReview(filterType) {
+      state.reviewFilter = filterType;
+      updateReviewFilterButtons();
+      renderReviewList();
+    }
+
+    function updateReviewFilterButtons() {
+      ['all', 'wrong', 'correct'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === state.reviewFilter) {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('review-list-container');
+      container.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      let shownCount = 0;
+
+      state.questions.forEach((q, idx) => {
+        const userAns = state.userAnswers[q.id] || [];
+        const isCorrect = arraysEqual(userAns, q.correct);
+
+        if (state.reviewFilter === 'wrong' && isCorrect) return;
+        if (state.reviewFilter === 'correct' && !isCorrect) return;
+
+        shownCount++;
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border ${isCorrect ? 'border-l-emerald-500 border-slate-200' : 'border-l-rose-500 border-slate-200'} space-y-3.5`;
+
+        const userText = userAns.length > 0
+          ? userAns.map(i => `${letters[i]}. ${q.options[i]}`).join(' | ')
+          : '(Tidak dijawab)';
+
+        const correctText = q.correct.map(i => `${letters[i]}. ${q.options[i]}`).join(' | ');
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 font-mono text-xs font-extrabold">
+                Soal #${idx + 1}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">
+                ${q.type === 'single' ? 'Pilihan Tunggal' : q.type === 'multi' ? 'Multi-Jawaban' : 'Benar / Salah'}
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              <i data-lucide="${isCorrect ? 'check' : 'x'}" class="w-3.5 h-3.5"></i>
+              <span>${isCorrect ? 'BENAR' : 'SALAH'}</span>
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${q.question}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl ${isCorrect ? 'bg-emerald-50/70 border border-emerald-200' : 'bg-rose-50/70 border border-rose-200'}">
+              <div class="text-[11px] font-bold uppercase tracking-wider ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} mb-1">
+                Jawaban Anda:
+              </div>
+              <div class="font-semibold text-slate-800">${userText}</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">
+                Kunci Jawaban Benar:
+              </div>
+              <div class="font-semibold text-slate-900">${correctText}</div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong class="text-slate-900">Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500 text-sm">
+            Tidak ada soal pada kategori filter ini.
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+    }
+
+    function retryWrongQuestions() {
+      const wrongQs = state.questions.filter(q => {
+        const ans = state.userAnswers[q.id] || [];
+        return !arraysEqual(ans, q.correct);
+      });
+      if (wrongQs.length === 0) return;
+      startQuiz('retry', wrongQs);
+    }
+
+    function restartCurrentMode() {
+      if (state.quizMode === 'retry') {
+        startQuiz('simulation');
+      } else {
+        startQuiz(state.quizMode);
+      }
+    }
+
+    // =========================================================================
+    // 7. MODE FLASHCARDS ESAI
+    // =========================================================================
+    function openFlashcards() {
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+      switchView('flashcards');
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const card = ESSAY_FLASHCARDS[state.fcIndex];
+      const total = ESSAY_FLASHCARDS.length;
+      const isMastered = !!state.fcMastered[card.id];
+
+      document.getElementById('fc-counter').textContent = `Kartu ${state.fcIndex + 1} dari ${total}`;
+      const masteredTotal = Object.values(state.fcMastered).filter(Boolean).length;
+      document.getElementById('fc-mastered-count').textContent = masteredTotal;
+
+      // Status Pill
+      const statusBadge = document.getElementById('fc-status-badge');
+      if (isMastered) {
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs';
+        statusBadge.textContent = '✓ Sudah Hafal';
+      } else {
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-semibold text-xs';
+        statusBadge.textContent = 'Belum Hafal';
+      }
+
+      // Mastered Button
+      const btnMastered = document.getElementById('btn-toggle-mastered');
+      const lblMastered = document.getElementById('btn-mastered-label');
+      if (isMastered) {
+        btnMastered.className = 'px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-2 transition';
+        lblMastered.textContent = 'Batalkan Tanda Hafal';
+      } else {
+        btnMastered.className = 'px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-sm';
+        lblMastered.textContent = 'Tandai Sudah Hafal';
+      }
+
+      // Front vs Back Side
+      const sideLabel = document.getElementById('fc-side-label');
+      const qText = document.getElementById('fc-question-text');
+      const ansArea = document.getElementById('fc-answer-area');
+      const hintFooter = document.getElementById('fc-hint-footer');
+
+      if (!state.fcFlipped) {
+        sideLabel.className = 'px-3 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-extrabold uppercase tracking-wider';
+        sideLabel.textContent = `Pertanyaan Esai #${state.fcIndex + 1}`;
+        qText.classList.remove('hidden');
+        qText.textContent = card.question;
+        ansArea.classList.add('hidden');
+        hintFooter.textContent = 'Ketuk kartu untuk melihat kunci jawaban →';
+      } else {
+        sideLabel.className = 'px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold uppercase tracking-wider';
+        sideLabel.textContent = `Kunci Jawaban #${state.fcIndex + 1}`;
+        qText.classList.add('hidden');
+        ansArea.classList.remove('hidden');
+        document.getElementById('fc-answer-text').innerHTML = card.answer.replace(/\n/g, '<br/>');
+        document.getElementById('fc-keywords-text').textContent = card.keywords;
+        hintFooter.textContent = '← Ketuk kartu untuk kembali ke soal';
+      }
+
+      // Render Dots
+      const dotsEl = document.getElementById('fc-dots');
+      dotsEl.innerHTML = '';
+      ESSAY_FLASHCARDS.forEach((c, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.onclick = () => {
+          state.fcIndex = idx;
+          state.fcFlipped = false;
+          renderFlashcard();
+        };
+        const active = idx === state.fcIndex;
+        const done = !!state.fcMastered[c.id];
+        dot.className = `h-2.5 rounded-full transition-all ${
+          active ? 'w-7 bg-slate-900' : done ? 'w-2.5 bg-emerald-500' : 'w-2.5 bg-slate-300'
+        }`;
+        dotsEl.appendChild(dot);
+      });
+
+      lucide.createIcons();
+    }
+
+    function flipFlashcard() {
+      state.fcFlipped = !state.fcFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      state.fcIndex = (state.fcIndex + 1) % ESSAY_FLASHCARDS.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      state.fcIndex = (state.fcIndex - 1 + ESSAY_FLASHCARDS.length) % ESSAY_FLASHCARDS.length;
+      state.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleFlashcardMastered() {
+      const card = ESSAY_FLASHCARDS[state.fcIndex];
+      state.fcMastered[card.id] = !state.fcMastered[card.id];
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // 8. MODAL KONFIRMASI & NAVIGASI HOME
+    // =========================================================================
+    function confirmReturnHome() {
+      if (state.currentView === 'home') return;
+      if (state.currentView === 'quiz') {
+        showModal(
+          'Keluar dari Sesi Kuis?',
+          'Progres jawaban pada sesi kuis saat ini tidak akan disimpan jika Anda kembali ke menu utama.',
+          'Ya, Keluar ke Menu',
+          () => goHome(),
+          'amber'
+        );
+      } else {
+        goHome();
+      }
+    }
+
+    function goHome() {
+      stopTimer();
+      closeModal();
+      switchView('home');
+    }
+
+    function showModal(title, desc, confirmText, onConfirm, theme = 'amber') {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      const confirmBtn = document.getElementById('modal-btn-confirm');
+      confirmBtn.textContent = confirmText;
+
+      if (theme === 'emerald') {
+        confirmBtn.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition';
+      } else {
+        confirmBtn.className = 'px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition';
+      }
+
+      confirmBtn.onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
